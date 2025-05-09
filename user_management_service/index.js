@@ -5,10 +5,14 @@ var cors = require("cors");
 
 // Import custom error handling middleware
 const errorHandler = require("./middlewares/errorHandler");
+const checkOrigin = require("./middlewares/checkOrigin");
+
+const allowedOrigin = "http://localhost:4000"; // API Gateway URL
 
 // Apply CORS (for browser clients)
 app.use(
   cors({
+    origin: allowedOrigin,
     methods: ["GET", "POST", "PUT", "DELETE"],
   })
 );
@@ -16,6 +20,9 @@ app.use(
 // Import route handlers
 const authRouter = require("./routes/authorization");
 const healthRouter = require("./routes/healthcheck");
+
+// Apply origin check for all incoming requests
+app.use(checkOrigin("api-gateway"));
 
 // Middleware to parse JSON data in request bodies
 app.use(express.json());
