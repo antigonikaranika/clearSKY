@@ -18,8 +18,9 @@ app.use(
 );
 
 // Import route handlers
-const authRouter = require("./routes/authorization");
-const healthRouter = require("./routes/healthcheck");
+const authRouter = require("./routes/authRoutes");
+const healthRouter = require("./routes/healthRoute");
+const registerRouter = require("./routes/registerRoute");
 
 // Apply origin check for all incoming requests
 app.use(checkOrigin("api-gateway"));
@@ -33,6 +34,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // Define routes for different API endpoints
 app.use("/users", authRouter); // Authorization-related routes
 app.use("/users", healthRouter);
+app.use("/users", registerRouter);
 
 // Define the port on which the app will listen
 const PORT = 4001;

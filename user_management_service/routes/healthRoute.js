@@ -3,6 +3,6 @@ const healthCheck = require("../controllers/healthCheck");
 
 const healthRouter = Router();
 
-healthRouter.get("/health", healthCheck);
+healthRouter.get("/healthcheck", healthCheck);
 
 module.exports = healthRouter;

@@ -31,6 +31,12 @@ class NotAuthorized extends CustomError {
   }
 }
 
+class Conflict extends CustomError {
+  constructor(message = "Conflict") {
+    super(message, 409);
+  }
+}
+
 class InternalError extends CustomError {
   constructor(message = "Internal server error") {
     super(message, 500);
@@ -42,4 +48,5 @@ module.exports = {
   BadRequest,
   NotAuthorized,
   InternalError,
+  Conflict,
 };

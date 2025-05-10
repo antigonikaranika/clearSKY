@@ -1,6 +1,6 @@
 const express = require("express");
 const app = express();
-const usersRoutes = require("./routes/usersRoutes");
+const usersRoutes = require("./routes/usersManagementRoutes");
 const errorHandler = require("./middlewares/errorHandler");
 
 app.use(express.json());

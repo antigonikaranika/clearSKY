@@ -20,11 +20,6 @@ const loginUser = asyncHandler(async (req, res) => {
       [username]
     );
 
-    // If the user is not found, return an error
-    if (user.length === 0) {
-      throw new CustomError.NotAuthorized("Invalid credentials");
-    }
-
     // Check if the provided password matches the stored password
     const isMatch = await bcrypt.compare(password, user[0].password);
     if (!isMatch) {
@@ -54,13 +49,9 @@ const loginUser = asyncHandler(async (req, res) => {
       throw new CustomError.NotAuthorized("Invalid credentials");
     }
 
-    // Check if the provided password matches the stored password
-    // const isMatch = await bcrypt.compare(password, user[0].password);
-    // if (!isMatch) {
-    //   throw new CustomError.NotAuthorized("Invalid credentials");
-    // }
-
-    if (password != user[0].password) {
+    //Check if the provided password matches the stored password
+    const isMatch = await bcrypt.compare(password, user[0].password);
+    if (!isMatch) {
       throw new CustomError.NotAuthorized("Invalid credentials");
     }
 
