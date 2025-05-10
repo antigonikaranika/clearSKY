@@ -40,7 +40,7 @@ const loginUser = asyncHandler(async (req, res) => {
   } else {
     // Query the database to find the user by username
     const [user] = await pool.execute(
-      "SELECT id,username,password FROM users WHERE username = ?",
+      "SELECT id,username,password,role_id FROM users WHERE username = ?",
       [username]
     );
 
@@ -57,7 +57,11 @@ const loginUser = asyncHandler(async (req, res) => {
 
     // Generate a JWT token with the user's id and username as the payload
     const token = jwt.sign(
-      { id: user[0].id, username: user[0].username },
+      {
+        id: user[0].id,
+        username: user[0].username,
+        role_id: user[0].role_id,
+      },
       process.env.JWT_SECRET, // Secret key for JWT signing
       {
         expiresIn: "2h", // Token expires in 2 hours
