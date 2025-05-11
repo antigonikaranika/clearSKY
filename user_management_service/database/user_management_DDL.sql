@@ -18,5 +18,10 @@ CREATE TABLE users (
   type varchar(255) NOT NULL, 
   PRIMARY KEY (id));
   
+  CREATE TABLE admin (
+    username VARCHAR(255) NOT NULL PRIMARY KEY,
+    password VARCHAR(255) NOT NULL
+);
+  
   ALTER TABLE users ADD CONSTRAINT unique_reg_id_per_institution UNIQUE (reg_id, institution_id);
   ALTER TABLE users ADD CONSTRAINT FK_Users_Role FOREIGN KEY (role_id) REFERENCES roles (id);
