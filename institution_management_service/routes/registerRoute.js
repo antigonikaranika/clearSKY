@@ -4,6 +4,6 @@ const registerInst = require("../controllers/inst_register");
 
 const registerRouter = Router();
 
-registerRouter.post("/register_inst", authenticateAdmin, registerInst);
+registerRouter.post("/register", authenticateAdmin, registerInst);
 
 module.exports = registerRouter;

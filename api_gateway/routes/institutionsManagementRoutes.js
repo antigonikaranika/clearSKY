@@ -8,7 +8,7 @@ const {
 
 
 router.post(
-  "/register_inst",
+  "/register",
   asyncHandler(async (req, res) => {
     const response = await register(req.body, req);
     res.status(response.status).send(response.data);
