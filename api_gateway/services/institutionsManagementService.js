@@ -1,0 +1,19 @@
+const axios = require("axios");
+const { institutionsManagementServiceBaseUrl } = require("../config/services");
+
+exports.register = (data, req) => {
+  return axios.post(`${institutionsManagementServiceBaseUrl}/institutions/register_inst`, data, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+      "x-observatory-auth": req.headers["x-observatory-auth"],
+    },
+  });
+};
+
+exports.healthcheck = () => {
+  return axios.get(`${institutionsManagementServiceBaseUrl}/institutions/healthcheck`, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+    },
+  });
+};

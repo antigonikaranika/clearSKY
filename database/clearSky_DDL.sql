@@ -33,7 +33,7 @@ CREATE TABLE questions (
   
 CREATE TABLE institutions (
   id   int NOT NULL AUTO_INCREMENT, 
-  name varchar(255) NOT NULL,
+  name varchar(255) NOT NULL UNIQUE,
   street_address varchar(255) NOT NULL,
   city varchar(255) NOT NULL,
   zip_code varchar(5) NOT NULL,
