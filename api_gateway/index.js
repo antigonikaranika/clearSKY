@@ -4,6 +4,18 @@ const usersRoutes = require("./routes/usersManagementRoutes");
 const institutionsRoutes = require("./routes/institutionsManagementRoutes");
 const errorHandler = require("./middlewares/errorHandler");
 
+var cors = require("cors");
+
+const allowedOrigin = "http://localhost:3000"; // API Gateway URL
+
+// Apply CORS (for browser clients)
+app.use(
+  cors({
+    origin: allowedOrigin,
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
