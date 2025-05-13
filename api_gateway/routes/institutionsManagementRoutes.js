@@ -4,6 +4,7 @@ const asyncHandler = require("express-async-handler");
 const {
   register,
   healthcheck,
+  institutionsList
 } = require("../services/institutionsManagementService");
 
 
@@ -19,6 +20,14 @@ router.get(
   "/healthcheck",
   asyncHandler(async (req, res) => {
     const response = await healthcheck();
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.get(
+  "/list",
+  asyncHandler(async (req, res) => {
+    const response = await institutionsList(req);
     res.status(response.status).send(response.data);
   })
 );

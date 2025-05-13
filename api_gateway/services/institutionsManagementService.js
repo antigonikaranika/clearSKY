@@ -17,3 +17,13 @@ exports.healthcheck = () => {
     },
   });
 };
+
+exports.institutionsList = (req) => {
+  return axios.get(`${institutionsManagementServiceBaseUrl}/institutions/list`, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+      "x-observatory-auth": req.headers["x-observatory-auth"],
+    },
+  });
+};
+
