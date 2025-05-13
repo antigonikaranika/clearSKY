@@ -1,0 +1,21 @@
+/* Logout/Logout.css */
+
+#logout-button {  
+    position: absolute;
+    top: 10px; 
+    right: 10px; 
+    /* background-color: #ff4d4d; */
+    background-color: #800020;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 1000; 
+  }
+  
+  #logout-button:hover {
+    background-color: #640019;
+  }
+

@@ -1,0 +1,127 @@
+.wrapper{
+  width: 620px ;
+  height: 620px;
+  position: center;
+  /* background: rgba(69, 77, 72, 0.7); */
+  background: rgba(52, 57, 54, 0.7);
+  /* background: #800020; */
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px 10px;
+  backdrop-filter: blur(40px);
+  
+}
+
+.wrapper h1 {
+  font-size: 66px;
+  /* text-align: center; */
+  position: relative;
+  right: -135px;
+  margin-bottom: 30px;
+  /* padding-right: -200px */
+}
+
+.wrapper .input-box{
+  position: relative;
+  width: 180%;
+  height: 80%;
+  margin: 30px 25px;
+}
+
+.input-box input{
+  font-size: 46px;
+  width: 100%;
+  height: 50%;
+  padding: 20px 45px 20px 20px;
+  background: transparent;
+  outline: none;
+  border: 2px solid rgba(255, 255, 255, .2);
+  border-radius: 40px;
+  font-size: 22px;
+  color: #fff;
+}
+
+
+.input-box input::placeholder{
+  color: #fff;
+  font-size: 22px;
+}
+
+.input-box .icon{
+  position: absolute;
+  right: 20px;
+  top: 40%;
+  transform: translateY(-50%);
+  font-size: 22px;
+}
+
+
+
+.wrapper button{
+  width: 180%;
+  height: 80px;
+  background: #fff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  font-size: 28px;
+  color: #333;
+  font-weight: 700;
+  margin: 20px;
+}
+
+
+
+  .login-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    z-index: 0;
+  }
+  
+  /* Pseudo-element to show blurred background */
+  .login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('../assets/graduation_hats.png');
+    background-size: cover;           /* Adjust to "contain" to unzoom */
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(4px);               /* Adjust blur strength */
+    transform: scale(1.05);          /* Prevent edge clipping after blur */
+    z-index: -1;
+    opacity: 0.85;                   /* Optional: adds soft overlay effect */
+  }
+   
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+  }
+  
+  label,
+  input {
+    margin-bottom: 10px;
+  }
+  
+  button {
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .error {
+    color: red;
+    margin-top: 10px;
+  }

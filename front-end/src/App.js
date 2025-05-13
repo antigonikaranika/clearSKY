@@ -1,0 +1,108 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { jwtDecode } from 'jwt-decode';
+import './App.css';
+
+import Login from './Login/Login';
+import Logout from './Logout/Logout';
+import Admin_Homepage from './Admin_Homepage/Admin_Homepage';
+import Student_Homepage from './Student_Homepage/Student_Homepage';
+import Register_Institution from './Register_Institution/Register_Institution';
+
+function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userDetails, setUserDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const token = localStorage.getItem('authToken');
+    if (token) {
+      try {
+        const decoded = jwtDecode(token);
+        if (decoded.exp * 1000 > Date.now()) {
+          setIsAuthenticated(true);
+          setUserDetails(decoded);
+        } else {
+          handleLogout();
+        }
+      } catch (error) {
+        console.error('Invalid token', error);
+        handleLogout();
+      }
+    } else {
+      setIsAuthenticated(false); // Ensure the user is logged out if no token exists
+    }
+    setLoading(false);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userDetails');
+    setIsAuthenticated(false);
+    setUserDetails(null);
+  };
+
+  // This function handles updating authentication state
+  const handleLogin = (decodedToken) => {
+    setIsAuthenticated(true);
+    setUserDetails(decodedToken);
+  };
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route
+        path="/login"
+        element={<Login onLogin={handleLogin} />} // Pass handleLogin as a prop
+      />
+
+      {/* Protected Admin Route */}
+      <Route
+        path="/admin_homepage"
+        element={
+          isAuthenticated && userDetails?.username === 'admin' ? (
+            <>
+              <div className="logout-container">
+                <Logout onLogout={handleLogout} />
+              </div>
+              <Admin_Homepage />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
+        path="/student_homepage"
+        element={
+          isAuthenticated && userDetails?.role_id === 1 ? (
+            <>
+              <div className="logout-container">
+                <Logout onLogout={handleLogout} />
+              </div>
+              <Student_Homepage />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route 
+        path="/register_institution" 
+        element={
+          isAuthenticated && userDetails?.username === 'admin' ? (
+            <Register_Institution />
+          ) : (
+            <Navigate to="/" replace />
+          )
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export default App;
