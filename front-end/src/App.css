@@ -43,3 +43,20 @@
   right: 10px;
   z-index: 1000; 
 } */
+.institution-page-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+  flex-wrap: wrap; /* allows stacking on smaller screens */
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.institution-list-wrapper,
+.form-wrapper {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+}
