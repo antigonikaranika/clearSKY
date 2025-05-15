@@ -1,0 +1,79 @@
+/* Admin_Homepage.css */
+
+
+.small-welcome-title {
+    font-size: 40px; /* Make the text bigger */
+    color: #800020;  /* Change the text color to green (you can use any color you like) */
+    font-weight: bold; /* Optional: Makes the text bold */
+    text-align: center; /* Optional: Centers the text */
+    margin-bottom: 50px;
+  }
+  
+  
+  .manage_users-homepage-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    margin: 0;
+  }
+  
+  .manage_users-homepage-container .small_buttons-container {
+    display: flex;
+    gap: 30px;
+    backdrop-filter: blur(1px);
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 0px;
+  }
+  
+  .small_buttons-container {
+    display: flex;
+    gap: 30px; /* Space between buttons */
+    backdrop-filter: blur(5px);
+    padding: 30px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1); /* Add a semi-transparent background */
+  }
+  
+  .small_button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .path-small_button {
+    margin-right: 0; /* Remove margin */
+    padding: 10px 10px; /* Adjusted padding */
+    font-size: 30px; /* Adjusted font size */
+    font-weight: bold;
+    /* color: #c0c0c0; */
+    /* color: #555555; */
+    color: white;
+    background-color: #800020;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    width: 450px; /* Adjusted width */
+    height: 450px; /* Adjusted height */
+  }
+  
+  .path-small_button:hover {
+    background-color: #640019;
+    color: white;
+  }
+  
+  .path-small_button:hover .path-small_button-description {
+    color: white; /* Change the description text to white on hover */
+  }
+  
+  .path-small_button-description {
+    font-size: 20px; /* Adjusted font size */
+    color: white;
+    text-align: center; /* Center the description text */
+    margin-top: 30px; /* Adjusted margin */
+  }
+  
