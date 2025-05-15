@@ -60,6 +60,13 @@ const Register_Institution = () => {
     }
   };
 
+  const isFormIncomplete = () => {
+    return !formData.name ||
+           !formData.street_address ||
+           !formData.city||
+           !formData.zip_code;
+  };
+
   return (
     <div className="form-wrapper">
       <h1 className="form-title">Register a New Institution</h1>
@@ -108,7 +115,14 @@ const Register_Institution = () => {
           className="form-input"
         />
   
-        <button type="submit" className="form-button">Register Institution</button>
+  <button
+            type="submit"
+            className="form-button"
+            disabled={isFormIncomplete()}
+            title={isFormIncomplete() ? "Please fill in all fields to submit" : ""}
+            >
+            Register Institution
+        </button>
   
         {success && <div className="form-success-msg">{success}</div>}
         {error && <div className="form-error-msg">{error}</div>}
