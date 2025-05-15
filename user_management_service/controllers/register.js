@@ -18,7 +18,6 @@ const registerUser = asyncHandler(async (req, res) => {
   if (
     !username ||
     !password ||
-    !reg_id ||
     !role_id ||
     !full_name ||
     !institution_id ||
@@ -28,6 +27,9 @@ const registerUser = asyncHandler(async (req, res) => {
   } else if (username == "admin") {
     throw new Conflict("Username already exists");
   }
+
+  if ((role_id == 1 || role_id == 2) && !reg_id)
+    throw new BadRequest("All credentials should be provided");
 
   const hashedPassword = await bcrypt.hash(password, 10);
 

@@ -8,7 +8,7 @@ CREATE TABLE users (
   username       varchar(255) NOT NULL UNIQUE, 
   password       varchar(255) NOT NULL, 
   email          varchar(255) NOT NULL, 
-  reg_id         varchar(255) NOT NULL, 
+  reg_id         varchar(255) NULL, 
   role_id        int NOT NULL, 
   institution_id int NOT NULL, 
   PRIMARY KEY (id));

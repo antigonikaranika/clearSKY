@@ -9,7 +9,7 @@ const checkOrigin = require("./middlewares/checkOrigin");
 
 const allowedOrigin = "http://localhost:4000"; // API Gateway URL
 
-// Apply CORS (for browser clients)
+// Apply CORS
 app.use(
   cors({
     origin: allowedOrigin,
