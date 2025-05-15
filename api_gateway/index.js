@@ -6,9 +6,9 @@ const errorHandler = require("./middlewares/errorHandler");
 
 var cors = require("cors");
 
-const allowedOrigin = "http://localhost:3000"; // API Gateway URL
+const allowedOrigin = "http://localhost:3000"; // frontend URL
 
-// Apply CORS (for browser clients)
+// Apply CORS
 app.use(
   cors({
     origin: allowedOrigin,
