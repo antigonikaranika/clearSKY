@@ -9,6 +9,8 @@ import Admin_Homepage from './Admin_Homepage/Admin_Homepage';
 import Student_Homepage from './Student_Homepage/Student_Homepage';
 import Register_Institution from './Register_Institution/Register_Institution';
 import List_Institutions from './List_Institutions/List_Institution';
+import HomeButton from './HomeButton/HomeButton';
+import Register_Institution_Admin from './Register_Institution_Admin/Register_Institution_Admin';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -90,17 +92,36 @@ function App() {
           )
         }
       />
-      <Route 
-        path="/register_institution" 
+      <Route
+        path="register_institution"
         element={
           isAuthenticated && userDetails?.username === 'admin' ? (
-          <div className="institution-page-container">
-            <List_Institutions />
-            <Register_Institution />
-          </div>
-
+            <>
+              <div className="logout-container">
+              <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <div className="institution-page-container">
+                <List_Institutions />
+                <Register_Institution />
+              </div>
+            </>
           ) : (
             <Navigate to="/" replace />
+          )
+        }
+      />
+      <Route
+        path="/register_institution_admin"
+        element={
+          isAuthenticated && userDetails?.username === "admin" ? (
+            <>
+              <div className="logout-container">
+                <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <Register_Institution_Admin />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
           )
         }
       />

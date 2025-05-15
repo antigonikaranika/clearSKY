@@ -80,3 +80,21 @@ body {
     margin-top: 10px;
   }
   
+  .form-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .form-button:disabled:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.9em;
+    border-radius: 5px;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
+  }
+  
