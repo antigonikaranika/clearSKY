@@ -10,7 +10,7 @@ const List_Institutions = () => {
   useEffect(() => {
     const fetchInstitutions = async () => {
       try {
-        const response = await fetch(`${config_frontend.apiGatewayUrl}/institutions/list`, {
+        const response = await fetch(`${config_frontend.apiGatewayUrl}institutions/list`, {
           headers: {
             "X-OBSERVATORY-AUTH": localStorage.getItem("authToken"),
           },
