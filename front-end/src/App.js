@@ -11,6 +11,9 @@ import Register_Institution from './Register_Institution/Register_Institution';
 import List_Institutions from './List_Institutions/List_Institution';
 import HomeButton from './HomeButton/HomeButton';
 import Register_Institution_Admin from './Register_Institution_Admin/Register_Institution_Admin';
+import InstAdmin_Homepage from './InstAdmin_Homepage/InstAdmin_Homepage';
+import Manage_Users from './Manage_Users/Manage_Users';
+import Register_User from './Register_User/Register_User';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -93,6 +96,21 @@ function App() {
         }
       />
       <Route
+        path="/institution_admin_homepage"
+        element={
+          isAuthenticated && userDetails?.role_id === 3 ? (
+            <>
+              <div className="logout-container">
+                <Logout onLogout={handleLogout} />
+              </div>
+              <InstAdmin_Homepage />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
         path="register_institution"
         element={
           isAuthenticated && userDetails?.username === 'admin' ? (
@@ -125,17 +143,40 @@ function App() {
           )
         }
       />
-      <Route 
-        path="/list_institutions" 
+      <Route
+        path="/manage_users"
         element={
-          isAuthenticated && userDetails?.username === 'admin' ? (
-            <List_Institutions />
-          ) : (
-            <Navigate to="/" replace />
-          )
-        }
+          isAuthenticated && userDetails?.role_id === 3 ? (
+          <>
+            <div className="logout-container">
+            <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <Manage_Users />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
       />
-
+      <Route
+        path="/register_user"
+        element={
+          isAuthenticated && userDetails?.role_id === 3 ? (
+          <>
+            <div className="logout-container">
+            <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <Register_User />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
