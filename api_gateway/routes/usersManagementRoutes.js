@@ -6,6 +6,7 @@ const {
   logout,
   register,
   healthcheck,
+  inst_admin
 } = require("../services/userManagementService");
 
 router.post(
@@ -36,6 +37,14 @@ router.get(
   "/healthcheck",
   asyncHandler(async (req, res) => {
     const response = await healthcheck();
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.get(
+  "/inst_admin/:id",
+  asyncHandler(async (req, res) => {
+    const response = await inst_admin(req);
     res.status(response.status).send(response.data);
   })
 );

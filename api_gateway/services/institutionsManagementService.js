@@ -27,3 +27,11 @@ exports.institutionsList = (req) => {
   });
 };
 
+exports.inst_name = (req) => {
+  const id = req.params.id;
+  return axios.get(`${institutionsManagementServiceBaseUrl}/institutions/inst_name/${id}`, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+    },
+  });
+};

@@ -21,6 +21,7 @@ app.use(
 const healthRouter = require("./routes/healthRoute");
 const registerRouter = require("./routes/registerRoute");
 const institutionsRouter = require("./routes/institutionsRoute");
+const instnameRouter = require("./routes/inst_name");
 
 // Apply origin check for all incoming requests
 app.use(checkOrigin("api-gateway"));
@@ -35,6 +36,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use("/institutions", healthRouter);
 app.use("/institutions", registerRouter);
 app.use("/institutions", institutionsRouter);
+app.use("/institutions", instnameRouter);
 
 // Define the port on which the app will listen
 const PORT = 4002;
