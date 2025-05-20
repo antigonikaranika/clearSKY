@@ -32,6 +32,7 @@ exports.inst_name = (req) => {
   return axios.get(`${institutionsManagementServiceBaseUrl}/institutions/inst_name/${id}`, {
     headers: {
       "X-Trusted-Origin": "api-gateway",
+      "x-observatory-auth": req.headers["x-observatory-auth"],
     },
   });
 };
