@@ -19,8 +19,9 @@ app.use(
 
 // Import route handlers
 const healthRouter = require("./routes/healthRoute");
-const studentRouter = require("./routes/studentInfoRoute");
 const studentClassesRouter = require("./routes/studentClassesRoute");
+const gradesRouter = require("./routes/gradesRoute")
+const allClassesRouter = require("./routes/allClassesRoute");
 
 // Apply origin check for all incoming requests
 app.use(checkOrigin("api-gateway"));
@@ -33,8 +34,9 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // Define routes for different API endpoints
 app.use("/overview", healthRouter);
-app.use("/overview", studentRouter);
 app.use("/overview", studentClassesRouter);
+app.use("/overview", gradesRouter);
+app.use("/overview", allClassesRouter);
 
 // Define the port on which the app will listen
 const PORT = 4003;

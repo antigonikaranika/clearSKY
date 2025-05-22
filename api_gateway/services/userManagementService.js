@@ -45,3 +45,13 @@ exports.inst_admin = (req) => {
     },
   });
 };
+
+exports.getUserInfo = (req) => {
+  const id = req.params.id;
+  return axios.get(`${userManagementServiceBaseUrl}/users/info/${id}`, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+      "x-observatory-auth": req.headers["x-observatory-auth"],
+    },
+  });
+};

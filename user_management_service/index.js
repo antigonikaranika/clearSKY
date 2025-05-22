@@ -22,6 +22,7 @@ const authRouter = require("./routes/authRoutes");
 const healthRouter = require("./routes/healthRoute");
 const registerRouter = require("./routes/registerRoute");
 const instadminRouter = require("./routes/inst_admin");
+const userRouter = require("./routes/userInfoRoute");
 
 // Apply origin check for all incoming requests
 app.use(checkOrigin("api-gateway"));
@@ -37,6 +38,7 @@ app.use("/users", authRouter); // Authorization-related routes
 app.use("/users", healthRouter);
 app.use("/users", registerRouter);
 app.use("/users", instadminRouter);
+app.use("/users", userRouter);
 
 // Define the port on which the app will listen
 const PORT = 4001;

@@ -10,10 +10,20 @@ const getStudentClasses = asyncHandler(async (req, res) => {
   }
 
   const [rows] = await pool.execute(
-    `SELECT c.id AS class_id, c.name AS class_name, c.institution_id AS institution_id
-     FROM classes c
-     JOIN classes_users cu ON c.id = cu.class_id AND c.institution_id = cu.class_institution_id
-     WHERE cu.user_id = ?`,
+    `SELECT 
+      c.id AS class_id,
+      c.name AS class_name,
+      c.institution_id AS institution_id,
+      g.status AS grade_status
+    FROM classes c
+    JOIN classes_users cu 
+      ON c.id = cu.class_id AND c.institution_id = cu.class_institution_id
+    LEFT JOIN grades g 
+      ON g.user_id = cu.user_id 
+      AND g.class_id = cu.class_id 
+      AND g.class_institution_id = cu.class_institution_id
+    WHERE cu.user_id = ?;
+`,
     [id]
   );
 

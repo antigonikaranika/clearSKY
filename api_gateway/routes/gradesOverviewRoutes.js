@@ -3,8 +3,9 @@ const router = express.Router();
 const asyncHandler = require("express-async-handler");
 const {
   healthcheck,
-  getStudentInfo,
-  getStudentClasses
+  getStudentClasses, 
+  getGrades,
+  getAllClasses
 } = require("../services/gradesOverviewService");
 
 router.get(
@@ -16,20 +17,27 @@ router.get(
 );
 
 router.get(
-  "/student/:id",
+  "/classes/:id",
   asyncHandler(async (req, res) => {
-    const response = await getStudentInfo(req);
+    const response = await getStudentClasses(req);
     res.status(response.status).send(response.data);
   })
 );
 
 router.get(
-    "/classes/:id",
-    asyncHandler(async (req, res) => {
-      const response = await getStudentClasses(req);
-      res.status(response.status).send(response.data);
-    })
-  );
-  
+  "/grades/:student_id/:class_id",
+  asyncHandler(async (req, res) => {
+    const response = await getGrades(req);
+    res.status(response.status).send(response.data);
+  })
+);
 
+router.get(
+  "/all_classes/:institution_id",
+  asyncHandler(async (req, res) => {
+    const response = await getAllClasses(req);
+    res.status(response.status).send(response.data);
+  })
+);
+  
 module.exports = router;
