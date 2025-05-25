@@ -10,7 +10,7 @@ const getUserInfo = asyncHandler(async (req, res) => {
   }
 
   const [rows] = await pool.execute(
-    `SELECT * FROM users WHERE id = ?`,
+    `SELECT full_name,username,email,reg_id,role_id,institution_id FROM users WHERE id = ?`,
     [id]
   );
 
