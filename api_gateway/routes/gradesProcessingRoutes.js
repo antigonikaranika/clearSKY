@@ -1,0 +1,48 @@
+const express = require("express");
+const fs = require("fs");
+const multer = require("multer");
+const path = require("path");
+const asyncHandler = require("express-async-handler");
+
+const router = express.Router();
+const { healthcheck, upload } = require("../services/gradesProcessingService");
+const uploadMiddleware = multer({ dest: "./uploads/" });
+
+// Ensure uploads directory exists
+const uploadDir = path.join(__dirname, "..", "uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+router.get(
+  "/healthcheck",
+  asyncHandler(async (req, res) => {
+    const response = await healthcheck();
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.post(
+  "/upload",
+  uploadMiddleware.single("xlsxFile"),
+  asyncHandler(async (req, res) => {
+    if (!req.file) {
+      return res
+        .status(400)
+        .json({ status: "failed", info: "No file uploaded" });
+    }
+
+    const response = await upload(req.file, req);
+    res.status(response.status).send(response.data);
+
+    res.on("finish", () => {
+      fs.unlink(req.file.path, (err) => {
+        if (err) {
+          console.error("Failed to delete uploaded file:", err);
+        }
+      });
+    });
+  })
+);
+
+module.exports = router;

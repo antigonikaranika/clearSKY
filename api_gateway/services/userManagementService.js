@@ -36,16 +36,6 @@ exports.healthcheck = () => {
   });
 };
 
-exports.inst_admin = (req) => {
-  const id = req.params.id;
-  return axios.get(`${userManagementServiceBaseUrl}/users/inst_admin/${id}`, {
-    headers: {
-      "X-Trusted-Origin": "api-gateway",
-      "x-observatory-auth": req.headers["x-observatory-auth"],
-    },
-  });
-};
-
 exports.getUserInfo = (req) => {
   const id = req.params.id;
   return axios.get(`${userManagementServiceBaseUrl}/users/info/${id}`, {
