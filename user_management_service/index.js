@@ -21,7 +21,6 @@ app.use(
 const authRouter = require("./routes/authRoutes");
 const healthRouter = require("./routes/healthRoute");
 const registerRouter = require("./routes/registerRoute");
-
 const userRouter = require("./routes/userInfoRoute");
 
 // Apply origin check for all incoming requests
