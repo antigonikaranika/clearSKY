@@ -6,6 +6,7 @@ const {
   getStudentClasses,
   getGrades,
   getAllClasses,
+  getGradesDetails
 } = require("../services/gradesOverviewService");
 
 router.get(
@@ -17,15 +18,15 @@ router.get(
 );
 
 router.get(
-  "/classes/:id",
+  "/grades_details/:id",
   asyncHandler(async (req, res) => {
-    const response = await getStudentClasses(req);
+    const response = await getGradesDetails(req);
     res.status(response.status).send(response.data);
   })
 );
 
 router.get(
-  "/grades/:student_id/:class_id",
+  "/grades/:student_id",
   asyncHandler(async (req, res) => {
     const response = await getGrades(req);
     res.status(response.status).send(response.data);

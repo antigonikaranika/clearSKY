@@ -19,7 +19,7 @@ app.use(
 
 // Import route handlers
 const healthRouter = require("./routes/healthRoute");
-const studentClassesRouter = require("./routes/studentClassesRoute");
+const gradesDetailsRouter = require("./routes/gradesDetailsRoute");
 const gradesRouter = require("./routes/gradesRoute");
 const instructorGradesRouter = require("./routes/instructorGrades");
 const allClassesRouter = require("./routes/allClassesRoute");
@@ -35,7 +35,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // Define routes for different API endpoints
 app.use("/overview", healthRouter);
-app.use("/overview", studentClassesRouter);
+app.use("/overview", gradesDetailsRouter);
 app.use("/overview", gradesRouter);
 app.use("/overview", allClassesRouter);
 app.use("/overview", instructorGradesRouter);

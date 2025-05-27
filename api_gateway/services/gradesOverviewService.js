@@ -9,9 +9,9 @@ exports.healthcheck = () => {
   });
 };
 
-exports.getStudentClasses = (req) => {
+exports.getGradesDetails = (req) => {
   const id = req.params.id;
-  return axios.get(`${gradesOverviewServiceBaseUrl}/overview/classes/${id}`, {
+  return axios.get(`${gradesOverviewServiceBaseUrl}/overview/grades_details/${id}`, {
     headers: {
       "X-Trusted-Origin": "api-gateway",
       "x-observatory-auth": req.headers["x-observatory-auth"],
@@ -21,9 +21,8 @@ exports.getStudentClasses = (req) => {
 
 exports.getGrades = (req) => {
   const student_id = req.params.student_id;
-  const class_id = req.params.class_id;
   return axios.get(
-    `${gradesOverviewServiceBaseUrl}/overview/grades/${student_id}/${class_id}`,
+    `${gradesOverviewServiceBaseUrl}/overview/grades/${student_id}`,
     {
       headers: {
         "X-Trusted-Origin": "api-gateway",
