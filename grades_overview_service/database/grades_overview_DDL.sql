@@ -21,6 +21,8 @@ CREATE TABLE grades (
   class_id             int NOT NULL, 
   class_institution_id int NOT NULL, 
   exam_period          varchar(255) NOT NULL, 
+  date_added           DATE,
+  date_finalized       DATE,
   status               boolean DEFAULT false NOT NULL, 
   PRIMARY KEY (id));
   

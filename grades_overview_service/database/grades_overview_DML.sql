@@ -312,6 +312,8 @@ insert into grades (grade, user_id, class_id, class_institution_id, exam_period)
 insert into grades (grade, user_id, class_id, class_institution_id, exam_period) values (8, 101, 3205, 1, '2024-2025 ΧΕΙΜ 2024');
 insert into grades (grade, user_id, class_id, class_institution_id, exam_period) values (5, 102, 3205, 1, '2024-2025 ΧΕΙΜ 2024');
 
+UPDATE grades SET date_added = '2025-03-06';
+
 insert into questions (grade_id, question_id, grade, weight) values (1, 1, 8, 5);
 insert into questions (grade_id, question_id, grade, weight) values (2, 1, 6, 5);
 insert into questions (grade_id, question_id, grade, weight) values (3, 1, 8, 5);
