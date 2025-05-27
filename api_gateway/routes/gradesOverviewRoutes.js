@@ -3,9 +3,9 @@ const router = express.Router();
 const asyncHandler = require("express-async-handler");
 const {
   healthcheck,
-  getStudentClasses, 
+  getStudentClasses,
   getGrades,
-  getAllClasses
+  getAllClasses,
 } = require("../services/gradesOverviewService");
 
 router.get(
@@ -39,5 +39,5 @@ router.get(
     res.status(response.status).send(response.data);
   })
 );
-  
+
 module.exports = router;

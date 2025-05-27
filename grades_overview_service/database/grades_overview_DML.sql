@@ -103,6 +103,7 @@ insert into classes_users (class_id, class_institution_id, user_id) values (3205
 insert into classes_users (class_id, class_institution_id, user_id) values (3205, 1, 100);
 insert into classes_users (class_id, class_institution_id, user_id) values (3205, 1, 101);
 insert into classes_users (class_id, class_institution_id, user_id) values (3205, 1, 102);
+insert into classes_users (class_id, class_institution_id, user_id) values (3205, 1, 104);
 
 insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 1);
 insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 2);
@@ -206,7 +207,7 @@ insert into classes_users (class_id, class_institution_id, user_id) values (3206
 insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 100);
 insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 101);
 insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 102);
-
+insert into classes_users (class_id, class_institution_id, user_id) values (3206, 1, 104);
 
 insert into grades (grade, user_id, class_id, class_institution_id, exam_period) values (6, 1, 3205, 1, '2024-2025 ΧΕΙΜ 2024');
 insert into grades (grade, user_id, class_id, class_institution_id, exam_period) values (4, 2, 3205, 1, '2024-2025 ΧΕΙΜ 2024');

@@ -3,8 +3,10 @@ const router = express.Router();
 const asyncHandler = require("express-async-handler");
 const {
   healthcheck,
-  review,
-  reply,
+  getReply,
+  newReply,
+  newReview,
+  getInstructorReviews,
 } = require("../services/gradesReviewService");
 
 router.get(
@@ -18,7 +20,7 @@ router.get(
 router.post(
   "/new",
   asyncHandler(async (req, res) => {
-    const response = await review(req.body, req);
+    const response = await newReview(req.body, req);
     res.status(response.status).send(response.data);
   })
 );
@@ -26,7 +28,23 @@ router.post(
 router.post(
   "/reply",
   asyncHandler(async (req, res) => {
-    const response = await reply(req.body, req);
+    const response = await newReply(req.body, req);
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.get(
+  "/reply/:grade_id",
+  asyncHandler(async (req, res) => {
+    const response = await getReply(req);
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.get(
+  "/:instructor_id",
+  asyncHandler(async (req, res) => {
+    const response = await getInstructorReviews(req);
     res.status(response.status).send(response.data);
   })
 );

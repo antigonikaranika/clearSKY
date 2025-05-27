@@ -19,11 +19,11 @@ app.use(
 
 // Import route handlers
 const healthRouter = require("./routes/healthRoute");
-const reviewRouter = require("./routes/reviewRoute");
-const replyRouter = require("./routes/replyRoute");
+const reviewRouter = require("./routes/reviewRoutes");
+const replyRouter = require("./routes/replyRoutes");
 
 // Apply origin check for all incoming requests
-app.use(checkOrigin("api-gateway"));
+// app.use(checkOrigin("api-gateway"));
 
 // Middleware to parse JSON data in request bodies
 app.use(express.json());

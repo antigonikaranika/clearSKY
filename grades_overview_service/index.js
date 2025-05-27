@@ -20,7 +20,8 @@ app.use(
 // Import route handlers
 const healthRouter = require("./routes/healthRoute");
 const studentClassesRouter = require("./routes/studentClassesRoute");
-const gradesRouter = require("./routes/gradesRoute")
+const gradesRouter = require("./routes/gradesRoute");
+const instructorGradesRouter = require("./routes/instructorGrades");
 const allClassesRouter = require("./routes/allClassesRoute");
 
 // Apply origin check for all incoming requests
@@ -37,6 +38,7 @@ app.use("/overview", healthRouter);
 app.use("/overview", studentClassesRouter);
 app.use("/overview", gradesRouter);
 app.use("/overview", allClassesRouter);
+app.use("/overview", instructorGradesRouter);
 
 // Define the port on which the app will listen
 const PORT = 4003;
