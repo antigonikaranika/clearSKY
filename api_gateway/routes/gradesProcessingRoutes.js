@@ -32,16 +32,21 @@ router.post(
         .json({ status: "failed", info: "No file uploaded" });
     }
 
-    const response = await upload(req.file, req);
-    res.status(response.status).send(response.data);
-
-    res.on("finish", () => {
+    try {
+      const response = await upload(req.file, req);
+      res.status(response.status).send(response.data);
+    } catch (err) {
+      res.status(err.response?.status || 500).json({
+        status: err.response.data.status,
+        info: err.response.data.info || "Upload failed",
+      });
+    } finally {
       fs.unlink(req.file.path, (err) => {
         if (err) {
           console.error("Failed to delete uploaded file:", err);
         }
       });
-    });
+    }
   })
 );
 
