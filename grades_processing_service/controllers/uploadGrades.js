@@ -6,6 +6,7 @@ require("dotenv").config();
 
 const CustomError = require("../customErrors");
 const asyncHandler = require("express-async-handler");
+const { publishGradeSyncMessage } = require("../rabbitmq/publisher");
 
 const uploadGrades = asyncHandler(async (req, res) => {
   const xlsxFile = req.file;
@@ -168,6 +169,8 @@ const uploadGrades = asyncHandler(async (req, res) => {
 
       const grade_id = insertGradeResult[0].insertId;
 
+      const questions = [];
+
       for (const [key, value] of Object.entries(grade)) {
         if (/^Q\d+$/i.test(key)) {
           // Extract question number as integer, e.g. Q01 -> 1
@@ -180,8 +183,26 @@ const uploadGrades = asyncHandler(async (req, res) => {
               VALUES (?, ?, ?, ?)`,
             [grade_id, questionNumber, value, weight]
           );
+          questions.push({
+            question_id: questionNumber,
+            grade: value,
+            weight,
+          });
         }
       }
+      // Publish to RabbitMQ for syncing
+      publishGradeSyncMessage("grades_inserted", {
+        grade: {
+          id: grade_id,
+          user_id: userID,
+          class_id: classID,
+          class_institution_id: institutionID,
+          exam_period: exam_period,
+          grade: tempGrade,
+          date_added: new Date().toISOString().split("T")[0],
+          questions,
+        },
+      });
     }
 
     res
@@ -238,20 +259,37 @@ const uploadGrades = asyncHandler(async (req, res) => {
 
       const grade_id = gradeRecord[0].id;
 
+      const questions = [];
+
       // Update questions' grades
       for (const [key, value] of Object.entries(grade)) {
         if (/^Q\d+$/i.test(key)) {
           const questionNumber = parseInt(key.slice(1), 10);
           const weight = weights[questionNumber - 1] || 0;
 
-          const [updateResult] = await pool.query(
+          await pool.query(
             `UPDATE questions 
            SET grade = ?, weight = ?
            WHERE grade_id = ? AND question_id = ?`,
             [value, weight, grade_id, questionNumber]
           );
+          questions.push({
+            question_id: questionNumber,
+            grade: value,
+            weight,
+          });
         }
       }
+
+      // Publish to RabbitMQ for syncing
+      publishGradeSyncMessage("grades_updated", {
+        grade: {
+          id: grade_id,
+          grade: finalGrade,
+          date_added: new Date().toISOString().split("T")[0],
+          questions,
+        },
+      });
     }
 
     res

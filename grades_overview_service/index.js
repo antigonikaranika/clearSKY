@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
 var cors = require("cors");
+const consumeGradesEvents = require("./rabbitmq/consumer");
 
 // Import custom error handling middleware
 const errorHandler = require("./middlewares/errorHandler");
@@ -16,6 +17,8 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
   })
 );
+
+consumeGradesEvents();
 
 // Import route handlers
 const healthRouter = require("./routes/healthRoute");
