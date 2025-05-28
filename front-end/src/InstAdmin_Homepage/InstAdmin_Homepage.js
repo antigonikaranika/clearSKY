@@ -26,7 +26,7 @@ const InstAdmin_Homepage = () => {
 
   return (
     <div className="admin-homepage-container">
-     <h2 class="welcome-title">Welcome to clearSKY</h2>
+     <h2 className="welcome-title">Welcome to clearSKY</h2>
       <Logout />
 
       <div className="buttons-container">
@@ -35,7 +35,7 @@ const InstAdmin_Homepage = () => {
           <button className="path-button" onClick={handleManageUserClick}>
             Manage Users
             <p className="path-button-description">
-            blablabla
+            Register a new user to your institution and/or update an existing user's password.
             </p>
           </button>
         </div>
@@ -45,7 +45,7 @@ const InstAdmin_Homepage = () => {
           <button className="path-button" onClick={handleViewStatisticsAdminClick}>
             View Course Statistics
             <p className="path-button-description">
-            blablabla2
+            View grading analytics and performance data across all courses.
             </p>
           </button>
         </div>
