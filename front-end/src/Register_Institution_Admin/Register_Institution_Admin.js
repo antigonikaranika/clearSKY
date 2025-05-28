@@ -27,7 +27,7 @@ const Register_Institution_Admin = () => {
         );
         if (!response.ok) throw new Error("Failed to fetch institutions");
         const data = await response.json();
-        setInstitutions(data);
+        setInstitutions(data['rows']);
       } catch (err) {
         console.error(err);
         setError("Unable to load institutions.");
