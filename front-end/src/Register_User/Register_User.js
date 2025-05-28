@@ -16,24 +16,68 @@ const Register_User = () => {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [institutionName, setInstitutionName] = useState("");
+
+
 
   useEffect(() => {
-    // Decode token to get institution_id
-    const token = localStorage.getItem("authToken");
-    if (token) {
+    const fetchInstitutionName = async () => {
       try {
-        const decoded = jwtDecode(token);
-        if (decoded.institution_id) {
-          setFormData((prev) => ({
-            ...prev,
-            institution_id: decoded.institution_id.toString(),
-          }));
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+          setError("No authentication token found.");
+          return;
         }
-      } catch (e) {
-        console.error("Invalid token", e);
+
+        const decoded = jwtDecode(token);
+        const institution_id = decoded.institution_id;
+        console.log(institution_id);
+
+        if (!institution_id) {
+          setError("Institution ID not found in token.");
+          return;
+        }
+
+        const response = await fetch(
+          `${config_frontend.apiGatewayUrl}/institutions/inst_name/${institution_id}`,
+          {
+            headers: {
+              "X-OBSERVATORY-AUTH": token,
+            },
+          }
+        );
+
+        if (response.status === 204) {
+          setError("No institution found.");
+          return;
+        }
+
+        if (!response.ok) {
+          // Try to parse error message from response
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || "Failed to fetch institution name.");
+        }
+
+        const data = await response.json();
+        console.log(data);
+        setInstitutionName(data.institution_name || "Unknown Institution");
+
+        // Also update institution_id in formData if needed
+        setFormData((prev) => ({
+          ...prev,
+          institution_id: institution_id.toString(),
+        }));
+      } catch (err) {
+        console.error("Fetch error:", err);
+        setError(err.message);
+        setInstitutionName("Unknown Institution");
       }
-    }
+    };
+
+    fetchInstitutionName();
   }, []);
+
+  
 
   const handleChange = (e) => {
     setFormData({
@@ -135,6 +179,13 @@ const Register_User = () => {
           onChange={handleChange}
           required
           className="form-input"
+        />
+        <label className="form-label">Institution</label>
+        <input
+        type="text"
+        value={institutionName}
+        readOnly
+        className="form-input bg-gray-100 text-gray-700 border-gray-300 cursor-not-allowed"
         />
 
         <label className="form-label">Role</label>
