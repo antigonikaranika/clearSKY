@@ -14,6 +14,8 @@ import Register_Institution_Admin from './Register_Institution_Admin/Register_In
 import InstAdmin_Homepage from './InstAdmin_Homepage/InstAdmin_Homepage';
 import Manage_Users from './Manage_Users/Manage_Users';
 import Register_User from './Register_User/Register_User';
+import Change_Password from './Change_Password/Change_Password';
+import MyCourses from './My_Courses/My_Courses';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -96,6 +98,23 @@ function App() {
         }
       />
       <Route
+        path="/my_courses"
+        element={
+          isAuthenticated && userDetails?.role_id === 1 ? (
+          <>
+            <div className="logout-container">
+            <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <MyCourses />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
+      <Route
         path="/institution_admin_homepage"
         element={
           isAuthenticated && userDetails?.role_id === 3 ? (
@@ -170,6 +189,23 @@ function App() {
             </div>
             <div className="institution-page-container">
               <Register_User />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
+      <Route
+        path="/change_password"
+        element={
+          isAuthenticated && userDetails?.role_id === 3 ? (
+          <>
+            <div className="logout-container">
+            <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <Change_Password />
             </div>
           </>
         ) : (
