@@ -28,6 +28,19 @@ exports.register = (data, req) => {
   });
 };
 
+exports.changePasswd = (data, req) => {
+  return axios.post(
+    `${userManagementServiceBaseUrl}/users/change/password`,
+    data,
+    {
+      headers: {
+        "X-Trusted-Origin": "api-gateway",
+        "x-observatory-auth": req.headers["x-observatory-auth"],
+      },
+    }
+  );
+};
+
 exports.healthcheck = () => {
   return axios.get(`${userManagementServiceBaseUrl}/users/healthcheck`, {
     headers: {

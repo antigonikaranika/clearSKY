@@ -6,8 +6,8 @@ const {
   logout,
   register,
   healthcheck,
-  inst_admin,
   getUserInfo,
+  changePasswd,
 } = require("../services/userManagementService");
 
 router.post(
@@ -30,6 +30,14 @@ router.post(
   "/register",
   asyncHandler(async (req, res) => {
     const response = await register(req.body, req);
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.post(
+  "/change/password",
+  asyncHandler(async (req, res) => {
+    const response = await changePasswd(req.body, req);
     res.status(response.status).send(response.data);
   })
 );
