@@ -1,0 +1,149 @@
+.student-homepage-container {
+  padding: 28px;
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  overflow-y: auto;         /* Enable vertical scrolling */
+  box-sizing: border-box;   /* Ensure padding is included in height */
+}
+
+.course-wrapper {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 35px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-height: 1000px;
+  overflow-y: auto;
+}
+
+.course-title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 30px;
+  color: #800020;
+}
+
+.course-header-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 2fr 1fr;
+  font-weight: bold;
+  color: #444;
+  padding: 10px 15px;
+  border-bottom: 2px solid #ccc;
+}
+
+.course-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 2fr 1fr;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  background-color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.course-card-row:hover {
+  background-color: #f9f9f9;
+}
+
+.stats-button {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #fff;
+  background-color: #800020;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  justify-self: center;
+  transition: background-color 0.3s ease;
+}
+
+.stats-button:hover {
+  background-color: #640019;
+}
+
+.error-msg {
+  color: red;
+  text-align: center;
+  font-weight: bold;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 28px 0; /* Align with padding of main container */
+}
+
+.my-courses-button {
+  padding: 10px 20px;
+  margin-bottom: 8px;
+  margin-right: -20px;
+  background-color: #800020;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.my-courses-button:hover {
+  background-color: #640019;
+}
+
+.button-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* .top-bar-my-grades {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 28px 0;
+  font-size: 25px;
+  color:#800020;
+  font-weight: 500;
+} */
+.top-bar-grades {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  
+}
+
+.student-info {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-weight: 600;
+  color:#800020;
+}
+
+
+.student-name {
+  font-size:23px;
+}
+
+.student-email {
+  font-size: 23px;
+  color:#333;
+}
+
+.disabled-button {
+  background-color: #ccc;
+  cursor: not-allowed;
+  color: #666;
+}
