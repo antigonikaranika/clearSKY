@@ -10,7 +10,7 @@ const List_Institutions = () => {
   useEffect(() => {
     const fetchInstitutions = async () => {
       try {
-        const response = await fetch(`${config_frontend.apiGatewayUrl}institutions/list`, {
+        const response = await fetch(`${config_frontend.apiGatewayUrl}/institutions/list`, {
           headers: {
             "X-OBSERVATORY-AUTH": localStorage.getItem("authToken"),
           },
@@ -22,12 +22,12 @@ const List_Institutions = () => {
         }
 
         const data = await response.json();
-
+        console.log(data['rows']);
         if (!response.ok) {
           throw new Error(data.message || "Failed to fetch institutions.");
         }
 
-        setInstitutions(data);
+        setInstitutions(data['rows']);
       } catch (err) {
         console.error("Error fetching institutions:", err);
         setError(err.message || "Something went wrong.");
