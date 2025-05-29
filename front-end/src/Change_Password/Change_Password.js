@@ -47,7 +47,7 @@ const Change_Password = () => {
     setSuccess("");
 
     try {
-      const response = await fetch(`${config_frontend.apiGatewayUrl}/user/password`, {
+      const response = await fetch(`${config_frontend.apiGatewayUrl}/users/change/password`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
