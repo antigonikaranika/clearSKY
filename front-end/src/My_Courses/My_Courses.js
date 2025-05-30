@@ -36,7 +36,7 @@ const MyCourses = () => {
         );
 
         if (response_grades.status === 204) {
-          setError("No classes found for your institution.");
+          setError("You have not registered to any class at all?");
           return;
         }
 

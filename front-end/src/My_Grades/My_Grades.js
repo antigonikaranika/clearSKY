@@ -37,7 +37,7 @@ const MyGrades = () => {
         );
 
         if (response_grades.status === 204) {
-          setError("No classes found for your institution.");
+          setError("You don't have a grade for this course");
           return;
         }
 
