@@ -16,6 +16,8 @@ import Manage_Users from './Manage_Users/Manage_Users';
 import Register_User from './Register_User/Register_User';
 import Change_Password from './Change_Password/Change_Password';
 import MyCourses from './My_Courses/My_Courses';
+import MyGrades from './My_Grades/My_Grades';
+import MyCoursesButton from './My_Courses_Button/My_Courses_Button';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -107,6 +109,23 @@ function App() {
             </div>
             <div className="institution-page-container">
               <MyCourses />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
+      <Route
+        path="/my_grades"
+        element={
+          isAuthenticated && userDetails?.role_id === 1 ? (
+          <>
+            <div className="logout-container">
+            <MyCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <MyGrades />
             </div>
           </>
         ) : (
