@@ -80,10 +80,7 @@ const MyGrades = () => {
 //     navigate(`/student/class/${classId}/statistics`);
 //   };
 
-  // Function to handle the "Analytics" button click
-  const handleViewMyGradesButton = () => {
-    navigate('/my_grades');
-  };
+
 
   if (error) return <div className="error-msg">{error}</div>;
 
