@@ -18,7 +18,8 @@ import Change_Password from './Change_Password/Change_Password';
 import MyCourses from './My_Courses/My_Courses';
 import MyGrades from './My_Grades/My_Grades';
 import MyCoursesButton from './My_Courses_Button/My_Courses_Button';
-
+import AskForReview from './Ask_For_Review/Ask_For_Review';
+import ViewReviewStatus from './ViewReviewStatus/ViewReviewStatus';
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userDetails, setUserDetails] = useState(null);
@@ -126,6 +127,40 @@ function App() {
             </div>
             <div className="institution-page-container">
               <MyGrades />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
+      <Route
+        path="/ask_for_review/:gradeId"
+        element={
+          isAuthenticated && userDetails?.role_id === 1 ? (
+          <>
+            <div className="logout-container">
+            <MyCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <AskForReview />
+            </div>
+          </>
+        ) : (
+          <Navigate to="/" replace />
+        )
+      }
+      />
+      <Route
+        path="/view_review_status"
+        element={
+          isAuthenticated && userDetails?.role_id === 1 ? (
+          <>
+            <div className="logout-container">
+            <MyCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+            </div>
+            <div className="institution-page-container">
+              <ViewReviewStatus />
             </div>
           </>
         ) : (
