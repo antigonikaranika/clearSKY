@@ -23,7 +23,7 @@ const reviewRouter = require("./routes/reviewRoutes");
 const replyRouter = require("./routes/replyRoutes");
 
 // Apply origin check for all incoming requests
-// app.use(checkOrigin("api-gateway"));
+app.use(checkOrigin("api-gateway"));
 
 // Middleware to parse JSON data in request bodies
 app.use(express.json());

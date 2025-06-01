@@ -42,6 +42,15 @@ exports.getReply = (req) => {
   });
 };
 
+exports.checkReview = (req) => {
+  return axios.post(`${gradesReviewServiceBaseUrl}/review/check`, req.body, {
+    headers: {
+      "X-Trusted-Origin": "api-gateway",
+      "x-observatory-auth": req.headers["x-observatory-auth"],
+    },
+  });
+};
+
 exports.getInstructorReviews = async (req) => {
   const { instructor_id } = req.params;
 

@@ -7,6 +7,7 @@ const {
   newReply,
   newReview,
   getInstructorReviews,
+  checkReview,
 } = require("../services/gradesReviewService");
 
 router.get(
@@ -21,6 +22,14 @@ router.post(
   "/new",
   asyncHandler(async (req, res) => {
     const response = await newReview(req.body, req);
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.post(
+  "/check",
+  asyncHandler(async (req, res) => {
+    const response = await checkReview(req);
     res.status(response.status).send(response.data);
   })
 );
