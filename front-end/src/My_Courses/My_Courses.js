@@ -36,7 +36,7 @@ const MyCourses = () => {
         );
 
         if (response_grades.status === 204) {
-          setError("No classes found for your institution.");
+          setError("You have not registered to any class at all?");
           return;
         }
 
@@ -80,8 +80,8 @@ const MyCourses = () => {
 //   };
 
   // Function to handle the "Analytics" button click
-  const handleMyCoursesButton = () => {
-    navigate('/my_courses');
+  const handleViewMyGradesButton = () => {
+    navigate('/my_grades');
   };
 
   if (error) return <div className="error-msg">{error}</div>;
@@ -96,7 +96,7 @@ return (
         </div>
 
     <div className="course-wrapper">
-      <h1 className="course-title">Available Course Statistics</h1>
+      <h1 className="course-title">My Courses</h1>
 
       {grades.length === 0 ? (
         <div>No courses found.</div>
@@ -116,7 +116,9 @@ return (
                     <span>{course.exam_period}</span>
                     <span>{course.grade_status === 0 ? course.date_finalized || "Open" : "Closed"}</span>
                 <div className="button-container">
-                    <button className="stats-button">View My Grades</button>
+                    <button className="stats-button" onClick={handleViewMyGradesButton}> 
+                        View My Grades 
+                    </button>
                     <button
                     className={`stats-button ${course.grade_status !== 0 ? "disabled-button" : ""}`}
                     disabled={course.grade_status !== 0}

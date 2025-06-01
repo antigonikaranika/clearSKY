@@ -1,0 +1,52 @@
+.grades-title {
+  font-size: 40px;
+  font-weight: bold;
+  color: black;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+.total-grade {
+  font-size: 35px;
+  font-weight: bold;
+  color: #800020;
+  margin-bottom: 1rem;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.grades-header-row {
+  background-color: #edf2f7;
+  color: #444;
+}
+
+.grades-table th,
+.grades-table td {
+  font-size: 18px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.grades-row:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+.grade-cell {
+  font-size: 1rem;
+}
+
+.loading-msg {
+  font-style: italic;
+  color: #718096;
+  margin-top: 1rem;
+}
