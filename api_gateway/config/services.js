@@ -4,4 +4,5 @@ module.exports = {
   gradesOverviewServiceBaseUrl: "http://localhost:4003",
   gradesProcessingServiceBaseUrl: "http://localhost:4004",
   gradesReviewServiceBaseUrl: "http://localhost:4005",
+  gradesStatisticsServiceBaseUrl: "http://localhost:4006"
 };

@@ -6,7 +6,8 @@ const {
   getStudentClasses,
   getGrades,
   getAllClasses,
-  getGradesDetails
+  getGradesDetails,
+  getReviewInfo
 } = require("../services/gradesOverviewService");
 
 router.get(
@@ -37,6 +38,14 @@ router.get(
   "/all_classes/:institution_id",
   asyncHandler(async (req, res) => {
     const response = await getAllClasses(req);
+    res.status(response.status).send(response.data);
+  })
+);
+
+router.get(
+  "/review_info/:grade_id",
+  asyncHandler(async (req, res) => {
+    const response = await getReviewInfo(req);
     res.status(response.status).send(response.data);
   })
 );

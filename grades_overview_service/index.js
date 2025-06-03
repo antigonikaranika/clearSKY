@@ -26,6 +26,7 @@ const gradesDetailsRouter = require("./routes/gradesDetailsRoute");
 const gradesRouter = require("./routes/gradesRoute");
 const instructorGradesRouter = require("./routes/instructorGrades");
 const allClassesRouter = require("./routes/allClassesRoute");
+const reviewInfoRouter = require("./routes/reviewInfoRoute");
 
 // Apply origin check for all incoming requests
 app.use(checkOrigin("api-gateway"));
@@ -42,6 +43,7 @@ app.use("/overview", gradesDetailsRouter);
 app.use("/overview", gradesRouter);
 app.use("/overview", allClassesRouter);
 app.use("/overview", instructorGradesRouter);
+app.use("/overview", reviewInfoRouter);
 
 // Define the port on which the app will listen
 const PORT = 4003;

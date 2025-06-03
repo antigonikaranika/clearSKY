@@ -1,10 +1,13 @@
 const express = require("express");
 const app = express();
+
 const usersRoutes = require("./routes/usersManagementRoutes");
 const institutionsRoutes = require("./routes/institutionsManagementRoutes");
 const overviewRoutes = require("./routes/gradesOverviewRoutes");
 const processingRoutes = require("./routes/gradesProcessingRoutes");
 const reviewRoutes = require("./routes/gradesReviewRoutes");
+const statisticsRoutes = require("./routes/gradesStatisticsRoutes");
+
 const errorHandler = require("./middlewares/errorHandler");
 
 var cors = require("cors");
@@ -27,6 +30,7 @@ app.use("/institutions", institutionsRoutes);
 app.use("/overview", overviewRoutes);
 app.use("/processing", processingRoutes);
 app.use("/review", reviewRoutes);
+app.use("/statistics", statisticsRoutes);
 
 app.use(errorHandler); // Centralized error handler
 
