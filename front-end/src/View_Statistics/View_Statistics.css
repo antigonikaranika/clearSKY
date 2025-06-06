@@ -1,0 +1,35 @@
+.statistics-page {
+  padding: 2rem;
+}
+
+.statistics-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.total-grades-chart {
+  flex: 1;
+  min-width: 400px;
+  max-width: 500px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.question-charts-grid {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.chart-container {
+  padding: 0.5rem;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background: #fafafa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}

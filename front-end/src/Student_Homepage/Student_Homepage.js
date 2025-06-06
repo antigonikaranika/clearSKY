@@ -53,10 +53,17 @@ const StudentHomepage = () => {
     fetchClasses();
   }, []);
 
-  const handleSeeStats = (classId) => {
-    // You can route to /class/:id/statistics or similar
-    navigate(`/student/class/${classId}/statistics`);
+  const handleViewStatistics = (g) => {
+    navigate("/view_statistics", {
+      state: {
+        class_id: g.class_id,
+        exam_period: g.exam_period,
+        class_name: g.class_name,
+      },
+    });
   };
+
+
 
   // Function to handle the "Analytics" button click
   const handleMyCoursesButton = () => {
@@ -100,7 +107,8 @@ return (
                 <span>{course.date_finalized ? course.date_finalized : "Pending"}</span>
                 <button
                   className="stats-button"
-                  onClick={() => handleSeeStats(course.class_id)}
+                  onClick={() => handleViewStatistics(course)}
+                  
                 >
                   See Statistics
                 </button>
