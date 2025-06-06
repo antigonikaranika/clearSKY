@@ -21,6 +21,7 @@ import MyCoursesButton from './My_Courses_Button/My_Courses_Button';
 import AskForReview from './Ask_For_Review/Ask_For_Review';
 import ViewReviewStatus from './ViewReviewStatus/ViewReviewStatus';
 import ViewStatistics from './View_Statistics/View_Statistics';
+import InstAdminAllCourses from './InstAdmin_All_Courses/InstAdmin_All_Courses';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -123,7 +124,7 @@ function App() {
       <Route
         path="/view_statistics"
         element={
-          isAuthenticated && userDetails?.role_id === 1 ? (
+          isAuthenticated && [1, 2, 3].includes(userDetails?.role_id)? (
           <>
             <div className="logout-container">
             <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
@@ -197,6 +198,21 @@ function App() {
                 <Logout onLogout={handleLogout} />
               </div>
               <InstAdmin_Homepage />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
+        path="/inst_admin_all_courses"
+        element={
+          isAuthenticated && userDetails?.role_id === 3 ? (
+            <>
+              <div className="logout-container">
+                <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <InstAdminAllCourses />
             </>
           ) : (
             <Navigate to="/login" replace />

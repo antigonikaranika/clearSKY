@@ -21,7 +21,7 @@ const InstAdmin_Homepage = () => {
 
   // Function to handle the "Analytics" button click
   const handleViewStatisticsAdminClick = () => {
-    navigate('/view_statistics');
+    navigate('/inst_admin_all_courses');
   };
 
   return (
