@@ -22,6 +22,11 @@ import AskForReview from './Ask_For_Review/Ask_For_Review';
 import ViewReviewStatus from './ViewReviewStatus/ViewReviewStatus';
 import ViewStatistics from './View_Statistics/View_Statistics';
 import InstAdminAllCourses from './InstAdmin_All_Courses/InstAdmin_All_Courses';
+import InstructorHomePage from './Instructor_Homepage/Instructor_Homepage';
+import UploadGradesForm from './Upload_Grades_Form/Upload_Grades_Form';
+import ManageReviews from './Manage_Reviews/Manage_Reviews';
+import ReplyToReview from './Reply_To_Review/Reply_To_Review';
+import ManageReviews_Button from './ManageReviews_Button/ManageReviews_Button';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -189,6 +194,68 @@ function App() {
         )
       }
       />
+      
+      <Route
+        path="/instructor_homepage"
+        element={
+          isAuthenticated && userDetails?.role_id === 2 ? (
+            <>
+              <div className="logout-container">
+                <Logout onLogout={handleLogout} />
+              </div>
+              <InstructorHomePage />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+
+      <Route
+        path="/upload_grades"
+        element={
+          isAuthenticated && userDetails?.role_id === 2 ? (
+            <>
+              <div className="logout-container">
+                <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <UploadGradesForm />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+      }
+      />
+      <Route
+        path="/manage_reviews"
+        element={
+          isAuthenticated && userDetails?.role_id === 2 ? (
+            <>
+              <div className="logout-container">
+                <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <ManageReviews />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />     
+      <Route
+        path="/reply_to_review/:gradeId"
+        element={
+          isAuthenticated && userDetails?.role_id === 2 ? (
+            <>
+              <div className="logout-container">
+                <ManageReviews_Button isAuthenticated={isAuthenticated} userDetails={userDetails} />
+              </div>
+              <ReplyToReview />
+            </>
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />    
       <Route
         path="/institution_admin_homepage"
         element={
@@ -205,9 +272,9 @@ function App() {
         }
       />
       <Route
-        path="/inst_admin_all_courses"
+        path="/institution_all_courses"
         element={
-          isAuthenticated && userDetails?.role_id === 3 ? (
+          isAuthenticated && [2, 3].includes(userDetails?.role_id)? (
             <>
               <div className="logout-container">
                 <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
