@@ -1,0 +1,68 @@
+.manage-reviews-container {
+  padding: 2rem;
+}
+
+.review-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.review-header-row,
+.review-card-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 2fr 4fr 1.2fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.review-header-row {
+  font-weight: bold;
+  background-color: #f2f2f2;
+}
+
+.review-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.review-card-row {
+  background-color: #fff;
+  transition: background 0.2s ease;
+}
+
+.review-card-row:hover {
+  background-color: #f9f9f9;
+}
+
+
+
+.review-text-box {
+  max-height: 90px;
+  overflow-y: auto;
+  padding: 5px;
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+/* Optional: Prevent scrollbars from jumping layout */
+.review-text-box::-webkit-scrollbar {
+  width: 3px;
+}
+
+.review-text-box::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+/* Ensure list is vertically stacked inside scrolling container */
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
