@@ -10,7 +10,7 @@ const UploadGradesForm = ({ institution_id }) => {
   const [institutionName, setInstitutionName] = useState("");
   const [institutionId, setInstitutionId] = useState("");
   const [instructorName, setInstructorName] = useState("");
-  
+
   useEffect(() => {
     const token = localStorage.getItem("authToken");
 
@@ -47,11 +47,14 @@ const UploadGradesForm = ({ institution_id }) => {
         });
 
       // Fetch institution name
-      fetch(`${config_frontend.apiGatewayUrl}/institutions/inst_name/${inst_id}`, {
-        headers: {
-          "X-OBSERVATORY-AUTH": token,
-        },
-      })
+      fetch(
+        `${config_frontend.apiGatewayUrl}/institutions/inst_name/${inst_id}`,
+        {
+          headers: {
+            "X-OBSERVATORY-AUTH": token,
+          },
+        }
+      )
         .then((res) => res.json())
         .then((data) => {
           setInstitutionName(data.institution_name || "Unknown Institution");
@@ -80,7 +83,7 @@ const UploadGradesForm = ({ institution_id }) => {
 
     const formData = new FormData();
     formData.append("xlsxFile", xlsxFile);
-    formData.append("institution_id", institution_id);
+    formData.append("institution_id", institutionId);
     formData.append("status", status);
 
     // console.log("File received:", xlsxFile);
@@ -90,13 +93,16 @@ const UploadGradesForm = ({ institution_id }) => {
     try {
       const token = localStorage.getItem("authToken");
 
-      const res = await fetch(`${config_frontend.apiGatewayUrl}/processing/upload`, {
-        method: "POST",
-        headers: {
-          "X-OBSERVATORY-AUTH": token,
-        },
-        body: formData,
-      });
+      const res = await fetch(
+        `${config_frontend.apiGatewayUrl}/processing/upload`,
+        {
+          method: "POST",
+          headers: {
+            "X-OBSERVATORY-AUTH": token,
+          },
+          body: formData,
+        }
+      );
 
       const data = await res.json();
 
@@ -155,14 +161,13 @@ const UploadGradesForm = ({ institution_id }) => {
         />
 
         <button
-        type="submit"
-        className="form-button"
-        disabled={!xlsxFile}
-        title={!xlsxFile ? "Please select a file to upload" : ""}
+          type="submit"
+          className="form-button"
+          disabled={!xlsxFile}
+          title={!xlsxFile ? "Please select a file to upload" : ""}
         >
-        Upload Grades
+          Upload Grades
         </button>
-
 
         {message && <div className="form-success-msg">{message}</div>}
         {error && <div className="form-error-msg">{error}</div>}
