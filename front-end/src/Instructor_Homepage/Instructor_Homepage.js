@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Logout from '../Logout/Logout';
+import "./Instructor_Homepage.css"
 
 const InstructorHomePage = () => {
   const navigate = useNavigate();
@@ -46,9 +47,9 @@ const InstructorHomePage = () => {
       <div className="buttons-container">
         {/* Upload Grades */}
         <div className="button-container">
-          <button className="path-button" onClick={handleUploadGradesClick}>
+          <button className="instr-path-button" onClick={handleUploadGradesClick}>
             Upload Grades
-            <p className="path-button-description">
+            <p className="instr-path-button-description">
               Easily upload and manage your students’ grades by submitting course results via Excel files.
             </p>
           </button>
@@ -56,9 +57,10 @@ const InstructorHomePage = () => {
 
         {/* View Course Statistics */}
         <div className="button-container">
-          <button className="path-button" onClick={handleViewStatisticsClick}>
+
+          <button className="instr-path-button" onClick={handleViewStatisticsClick}>
             View Course Statistics
-            <p className="path-button-description">
+            <p className="instr-path-button-description">
               Gain insights into student performance and grading patterns to support data-driven decisions.
             </p>
           </button>
@@ -66,9 +68,9 @@ const InstructorHomePage = () => {
 
         {/* See Reviews */}
         <div className="button-container">
-          <button className="path-button" onClick={handleManageReviewsClick}>
+          <button className="instr-path-button" onClick={handleManageReviewsClick}>
             Manage Review Requests
-            <p className="path-button-description">
+            <p className="instr-path-button-description">
               Access and respond to student feedback and grade review requests efficiently.
             </p>
           </button>

@@ -1,0 +1,35 @@
+
+.instr-path-button {
+  margin-right: 0; /* Remove margin */
+  padding: 10px 16px;
+  font-size: 35px; /* Adjusted font size */
+  font-weight: bold;
+  line-height: 1.4;
+  /* color: #c0c0c0; */
+  color: #555555;
+  background-color: rgba(250, 250, 250, 0.5);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  width: 500px; /* Adjusted width */
+  height: 450px; /* Adjusted height */
+}
+
+.instr-path-button:hover {
+  background-color: #800020 ;
+  color: white;
+}
+
+.instr-path-button:hover .path-button-description {
+  color: white; /* Change the description text to white on hover */
+}
+
+.instr-path-button-description {
+  font-size: 22px; /* Adjusted font size */
+  color: #555555;
+  text-align: center; /* Center the description text */
+  margin-top: 30px; /* Adjusted margin */
+}
+
