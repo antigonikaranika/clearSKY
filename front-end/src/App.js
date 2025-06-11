@@ -27,6 +27,7 @@ import UploadGradesForm from './Upload_Grades_Form/Upload_Grades_Form';
 import ManageReviews from './Manage_Reviews/Manage_Reviews';
 import ReplyToReview from './Reply_To_Review/Reply_To_Review';
 import ManageReviews_Button from './ManageReviews_Button/ManageReviews_Button';
+import AllCoursesButton from './All_Courses_Button/All_Courses_Button';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -129,20 +130,25 @@ function App() {
       <Route
         path="/view_statistics"
         element={
-          isAuthenticated && [1, 2, 3].includes(userDetails?.role_id)? (
-          <>
-            <div className="logout-container">
-            <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
-            </div>
-            <div className="institution-page-container">
-              <ViewStatistics />
-            </div>
-          </>
-        ) : (
-          <Navigate to="/" replace />
-        )
-      }
+          isAuthenticated && [1, 2, 3].includes(userDetails?.role_id) ? (
+            <>
+              <div className="logout-container">
+                {userDetails?.role_id === 1 ? (
+                  <MyCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+                ) : (
+                  <AllCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+                )}
+              </div>
+              <div className="institution-page-container">
+                <ViewStatistics />
+              </div>
+            </>
+          ) : (
+            <Navigate to="/" replace />
+          )
+        }
       />
+
       <Route
         path="/my_grades"
         element={
