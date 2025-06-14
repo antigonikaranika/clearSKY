@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const pool = require("../db");
 const asyncHandler = require("express-async-handler");
+const { publishUserSyncMessage } = require("../rabbitmq/publisher");
 const { BadRequest, Conflict, InternalError } = require("../customErrors");
 
 const registerUser = asyncHandler(async (req, res) => {
@@ -33,8 +34,9 @@ const registerUser = asyncHandler(async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  await pool
-    .query(
+  let insertedId;
+  try {
+    const [result] = await pool.query(
       `INSERT INTO users (full_name, username, password, email, role_id, reg_id, institution_id)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
@@ -46,8 +48,11 @@ const registerUser = asyncHandler(async (req, res) => {
         reg_id,
         institution_id,
       ]
-    )
-    .catch((err) => {
+    );
+
+    insertedId = result.insertId;
+
+  } catch (err)  {
       if (err.code === "ER_DUP_ENTRY") {
         if (err.message.includes("users.username")) {
           throw new Conflict("Username already exists");
@@ -60,7 +65,18 @@ const registerUser = asyncHandler(async (req, res) => {
       }
 
       throw new InternalError("Registration failed");
-    });
+    }
+  // Publish to RabbitMQ
+  publishUserSyncMessage("user_inserted", {
+    id: insertedId, // auto-generated ID
+    full_name,
+    username,
+    password, // send raw password so the consumer can hash it again
+    email,
+    reg_id,
+    role_id,
+    institution_id,
+  });  
 
   res.status(201).json({
     status: "success",

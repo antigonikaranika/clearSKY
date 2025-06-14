@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
 const { connectRabbitMQ } = require("./rabbitmq/publisher");
+const consumeUserEvents = require("./rabbitmq/consumer");
 var cors = require("cors");
 
 // Import custom error handling middleware
@@ -19,6 +20,7 @@ app.use(
 );
 
 connectRabbitMQ();
+consumeUserEvents();
 
 // Import route handlers
 const uploadRouter = require("./routes/uploadRoute");

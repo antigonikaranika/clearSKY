@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
+const { connectUserPublisher } = require("./rabbitmq/publisher");
 var cors = require("cors");
 
 // Import custom error handling middleware
@@ -16,6 +17,8 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
   })
 );
+
+connectUserPublisher();
 
 // Import route handlers
 const authRouter = require("./routes/authRoutes");

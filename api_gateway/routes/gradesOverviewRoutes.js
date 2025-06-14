@@ -3,7 +3,6 @@ const router = express.Router();
 const asyncHandler = require("express-async-handler");
 const {
   healthcheck,
-  getStudentClasses,
   getGrades,
   getAllClasses,
   getGradesDetails,

@@ -3,7 +3,7 @@ const asyncHandler = require("express-async-handler");
 const { BadRequest, NoContent } = require("../customErrors");
 
 const getStatisticsInfo = asyncHandler(async (req, res) => {
-  const { class_id, exam_period } = req.params;  
+  const { class_id, exam_period } = req.params;
 
   if (!class_id || isNaN(class_id)) {
     throw new BadRequest("Valid class ID is required.");
@@ -11,6 +11,19 @@ const getStatisticsInfo = asyncHandler(async (req, res) => {
 
   if (!exam_period || typeof exam_period !== 'string' || exam_period.trim() === '') {
     throw new BadRequest("Valid exam period is required.");
+  }
+
+  const [hasUnfinalizedRows] = await pool.execute(
+    `SELECT COUNT(*) AS unfinalized_count
+     FROM grades
+     WHERE class_id = ? AND exam_period = ? AND date_finalized IS NULL`,
+    [class_id, exam_period]
+  );
+  
+  const unfinalizedCount = Number(hasUnfinalizedRows[0].unfinalized_count || 0);
+  
+  if (unfinalizedCount > 0) {
+    throw new NoContent(); // skip if even one grade is not finalized
   }  
 
   const fillMissingGrades = (gradesArray, maxGrade = 10) => {
@@ -24,19 +37,19 @@ const getStatisticsInfo = asyncHandler(async (req, res) => {
     }
     return filled;
   };
-  
+
   const fillMissingQuestionGrades = (questionGradesArray, maxGrade = 10) => {
     const grouped = {};
-  
+
     questionGradesArray.forEach(({ question_id, grade_value, student_count }) => {
       if (!grouped[question_id]) {
         grouped[question_id] = [];
       }
       grouped[question_id].push({ grade_value, student_count });
     });
-  
+
     const filled = [];
-  
+
     for (const [question_id, grades] of Object.entries(grouped)) {
       const fullGrades = [];
       for (let grade = 0; grade <= maxGrade; grade++) {
@@ -51,29 +64,26 @@ const getStatisticsInfo = asyncHandler(async (req, res) => {
         grades: fullGrades,
       });
     }
-  
+
     return filled;
-  };  
+  };
 
   const [totalGradesRows] = await pool.execute(
-`   SELECT g.grade AS grade_value, COUNT(*) AS student_count
-    FROM grades g
-    WHERE g.class_id = ? AND g.exam_period = ?
-    GROUP BY g.grade
-    ORDER BY g.grade ASC
-`,
+    `SELECT g.grade AS grade_value, COUNT(*) AS student_count
+     FROM grades g
+     WHERE g.class_id = ? AND g.exam_period = ?
+     GROUP BY g.grade
+     ORDER BY g.grade ASC`,
     [class_id, exam_period]
   );
 
   const [questionGradesRows] = await pool.execute(
-    `
-    SELECT q.question_id, q.grade AS grade_value, COUNT(*) AS student_count
-    FROM questions q
-    JOIN grades g ON q.grade_id = g.id
-    WHERE g.class_id = ? AND g.exam_period = ?
-    GROUP BY q.question_id, q.grade
-    ORDER BY q.question_id ASC, q.grade ASC
-    `,
+    `SELECT q.question_id, q.grade AS grade_value, COUNT(*) AS student_count
+     FROM questions q
+     JOIN grades g ON q.grade_id = g.id
+     WHERE g.class_id = ? AND g.exam_period = ?
+     GROUP BY q.question_id, q.grade
+     ORDER BY q.question_id ASC, q.grade ASC`,
     [class_id, exam_period]
   );
 
