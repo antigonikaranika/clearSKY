@@ -4,7 +4,6 @@ const { BadRequest } = require("../customErrors");
 
 const checkReview = asyncHandler(async (req, res) => {
   const { gradesIDs } = req.body;
-  console.log(req.body);
 
   if (!Array.isArray(gradesIDs) || gradesIDs.length === 0) {
     throw new BadRequest("An array of grade IDs must be provided.");

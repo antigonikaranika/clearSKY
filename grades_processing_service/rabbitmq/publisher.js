@@ -6,8 +6,12 @@ let channel;
 async function connectRabbitMQ() {
   const connection = await amqp.connect(process.env.RABBITMQ_URL);
   channel = await connection.createChannel();
-  await channel.assertQueue("grades.sync", { durable: true });
-  console.log("RabbitMQ channel established");
+
+  // Set up fanout exchange
+  await channel.assertExchange("grades_sync_exchange", "fanout", {
+    durable: true,
+  });
+  console.log("RabbitMQ channel established with fanout exchange");
 }
 
 function publishGradeSyncMessage(eventType, grade) {
@@ -16,13 +20,13 @@ function publishGradeSyncMessage(eventType, grade) {
   }
 
   const message = JSON.stringify({
-    event: eventType, // "grades_inserted" or "grades_updated"
+    event: eventType,
     payload: { grade },
   });
-  channel.sendToQueue("grades.sync", Buffer.from(message), {
-    persistent: true,
-  });
-  console.log(`Event '${eventType}' sent to RabbitMQ`);
+
+  // Publish to the fanout exchange (not to a queue)
+  channel.publish("grades_sync_exchange", "", Buffer.from(message));
+  console.log(`Event '${eventType}' sent to RabbitMQ exchange`);
 }
 
 module.exports = {

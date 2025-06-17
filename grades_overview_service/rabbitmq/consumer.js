@@ -5,13 +5,20 @@ require("dotenv").config();
 const consumeGradesEvents = async () => {
   const connection = await amqp.connect(process.env.RABBITMQ_URL);
   const channel = await connection.createChannel();
-  const queue = "grades.sync";
 
-  await channel.assertQueue(queue, { durable: true });
+  await channel.assertExchange("grades_sync_exchange", "fanout", {
+    durable: true,
+  });
+
+  // Anonymous exclusive queue
+  const q = await channel.assertQueue("", { exclusive: true });
+
+  // Bind the queue to the fanout exchange
+  await channel.bindQueue(q.queue, "grades_sync_exchange", "");
 
   console.log("Waiting for grades events...");
 
-  channel.consume(queue, async (msg) => {
+  channel.consume(q.queue, async (msg) => {
     if (msg !== null) {
       const content = JSON.parse(msg.content.toString());
       console.log("Received", content.event);
