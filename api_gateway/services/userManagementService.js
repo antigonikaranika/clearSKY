@@ -2,7 +2,6 @@ const axios = require("axios");
 const { userManagementServiceBaseUrl } = require("../config/services");
 
 exports.login = (data) => {
-  console.log(data);
   return axios.post(`${userManagementServiceBaseUrl}/users/login`, data, {
     headers: {
       "X-Trusted-Origin": "api-gateway",

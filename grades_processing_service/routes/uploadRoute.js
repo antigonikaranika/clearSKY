@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
 const uploadGrades = require("../controllers/uploadGrades");
+const checkExcel = require("../controllers/checkExcel");
 const authenticateUser = require("../middlewares/userAuthentication");
 
 const uploadRouter = Router();
@@ -15,6 +16,13 @@ if (!fs.existsSync(uploadDir)) {
 
 // Multer setup
 const upload = multer({ dest: uploadDir });
+
+uploadRouter.post(
+  "/check",
+  authenticateUser,
+  upload.single("xlsxFile"),
+  checkExcel
+);
 
 uploadRouter.post(
   "/upload",
