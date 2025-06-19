@@ -133,11 +133,11 @@ function App() {
           isAuthenticated && [1, 2, 3].includes(userDetails?.role_id) ? (
             <>
               <div className="logout-container">
-                {userDetails?.role_id === 1 ? (
+                {/* {userDetails?.role_id === 1 ? (
                   <MyCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
-                ) : (
+                ) : ( */}
                   <AllCoursesButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
-                )}
+                {/* )} */}
               </div>
               <div className="institution-page-container">
                 <ViewStatistics />
