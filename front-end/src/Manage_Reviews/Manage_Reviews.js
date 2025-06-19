@@ -73,10 +73,21 @@ const ManageReviews = () => {
             'X-OBSERVATORY-AUTH': token,
           },
         });
+        // const data = await response.json();
+        // if (data.status !== 'success') {
+        //   throw new Error('Failed to fetch reviews.');
+        // }
+        if (response.status === 204) {
+          setReviews([]);
+          setLoading(false);
+          return;
+        }
+
         const data = await response.json();
         if (data.status !== 'success') {
           throw new Error('Failed to fetch reviews.');
         }
+
 
         const reviewsWithInfo = await Promise.all(
           data.reviews.map(async (review) => {
