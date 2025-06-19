@@ -10,7 +10,7 @@ const { publishGradeSyncMessage } = require("../rabbitmq/publisher");
 
 const uploadGrades = asyncHandler(async (req, res) => {
   const xlsxFile = req.file;
-  const { institution_id: institutionID, status } = req.body;
+  const { institutionID, status } = req.body;
 
   // Check if file is provided
   if (!xlsxFile) {
@@ -44,29 +44,6 @@ const uploadGrades = asyncHandler(async (req, res) => {
     throw new CustomError.BadRequest("No data found in the Excel file.");
   }
 
-  const requiredColumns = [
-    "Αριθμός Μητρώου",
-    "Ονοματεπώνυμο",
-    "Ακαδημαϊκό E-mail",
-    "Περίοδος δήλωσης",
-    "Τμήμα Τάξης",
-    "Κλίμακα βαθμολόγησης",
-    "Βαθμολογία",
-  ];
-
-  // Validate column structure in the first row
-  const firstRow = gradesData[0];
-  const missingColumns = requiredColumns.filter((col) => !(col in firstRow));
-
-  if (missingColumns.length > 0) {
-    fs.unlinkSync(xlsxFile.path);
-    throw new CustomError.BadRequest(
-      `The Excel file is missing the following required columns: ${missingColumns.join(
-        ", "
-      )}.`
-    );
-  }
-
   let weightsData = xlsx.utils.sheet_to_json(worksheet, { defval: "" });
   weightsData = weightsData[0];
 
@@ -75,53 +52,10 @@ const uploadGrades = asyncHandler(async (req, res) => {
     /^W\d+$/i.test(key)
   );
 
-  // Ensure at least one weight is defined
-  if (weightEntries.length === 0) {
-    fs.unlinkSync(xlsxFile.path);
-    throw new CustomError.BadRequest(
-      "No valid weight columns (e.g., W01, W02, ...) were found in the Excel file."
-    );
-  }
-
-  // Validate that all weights are numeric
-  const invalidWeights = weightEntries.filter(
-    ([_, value]) => typeof value !== "number" || isNaN(value)
-  );
-
-  if (invalidWeights.length > 0) {
-    fs.unlinkSync(xlsxFile.path);
-    throw new CustomError.BadRequest(
-      `Some weight values are not numeric: ${invalidWeights
-        .map(([key]) => key)
-        .join(", ")}.`
-    );
-  }
-
   // Convert and sort weights by question number (W01 < W02 < ...)
   weights = weightEntries
     .sort(([a], [b]) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10))
     .map(([_, value]) => value);
-
-  // Check if weights sum to exactly 100
-  const totalWeight = weights.reduce((sum, val) => sum + val, 0);
-  if (totalWeight !== 100) {
-    fs.unlinkSync(xlsxFile.path);
-    throw new CustomError.BadRequest(
-      `The total sum of weights must be 100. Currently: ${totalWeight}`
-    );
-  }
-
-  // Validate number of Qxx keys matches number of weights
-  const questionKeys = Object.keys(firstRow).filter((key) =>
-    /^Q\d+$/i.test(key)
-  );
-
-  if (questionKeys.length !== weights.length) {
-    fs.unlinkSync(xlsxFile.path);
-    throw new CustomError.BadRequest(
-      `Mismatch between number of questions (${questionKeys.length}) and number of weights (${weights.length}). They must be equal.`
-    );
-  }
 
   // Extract weights into an array
   weights = Object.entries(weightsData)
