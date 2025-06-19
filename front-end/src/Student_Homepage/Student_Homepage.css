@@ -142,8 +142,23 @@
   color:#333;
 }
 
+
+
 .disabled-button {
-  background-color: #ccc;
+  /* background-color: #ccc; */
+  background-color: #800020; 
+  color: white;
+  opacity: 0.3;
   cursor: not-allowed;
-  color: #666;
+  /* color: #666; */
+
+}
+.disabled-button:hover {
+  /* background-color: #ccc; */
+  background-color: #800020;
+  color: white;
+  opacity: 0.3;
+  cursor: not-allowed;
+
+  /* color: #666; */
 }

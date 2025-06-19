@@ -97,7 +97,7 @@ return (
                   onClick={() => handleViewStatistics(course)}
                   
                 >
-                  See Statistics
+                  View Statistics
                 </button>
               </div>
             ))}
