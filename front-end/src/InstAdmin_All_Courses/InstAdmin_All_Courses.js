@@ -93,9 +93,13 @@ return (
                 <span>{course.date_added}</span>
                 <span>{course.date_finalized ? course.date_finalized : "Pending"}</span>
                 <button
-                  className="stats-button"
+                  className={course.date_finalized ? "stats-button" : "stats-button disabled-button"}
                   onClick={() => handleViewStatistics(course)}
-                  
+                  disabled={!course.date_finalized}
+                  style={{
+                    cursor: course.date_finalized ? "pointer" : "not-allowed",
+                    opacity: course.date_finalized ? 1 : 0.3,
+                  }}
                 >
                   View Statistics
                 </button>
