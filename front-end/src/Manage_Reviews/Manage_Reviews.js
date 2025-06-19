@@ -77,7 +77,7 @@ const ManageReviews = () => {
         // if (data.status !== 'success') {
         //   throw new Error('Failed to fetch reviews.');
         // }
-        if (response.status === 204) {
+        if (response.status === 204 || response.status === 400) {
           setReviews([]);
           setLoading(false);
           return;
