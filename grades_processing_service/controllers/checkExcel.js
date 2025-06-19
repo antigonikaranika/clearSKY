@@ -147,23 +147,30 @@ const checkExcel = asyncHandler(async (req, res) => {
   const class_id_match = raw_class_id.match(/\((\d+)\)/);
   const classID = class_id_match ? parseInt(class_id_match[1], 10) : null;
 
-  if (status == "temp") {
-    const [gradeResult] = await pool.query(
-      `SELECT id FROM grades WHERE class_id = ? AND class_institution_id = ? AND exam_period = ? AND status = false LIMIT 1;`,
-      [classID, institutionID, exam_period, status]
-    );
-    if (gradeResult.length > 0) {
-      fs.unlinkSync(xlsxFile.path);
-      throw new CustomError.BadRequest(`Grades already submitted.`);
+  const [gradeResult] = await pool.query(
+    `SELECT id, status FROM grades WHERE class_id = ? AND class_institution_id = ? AND exam_period = ? LIMIT 1;`,
+    [classID, institutionID, exam_period]
+  );
+
+  if (status === "temp") {
+    if (gradeResult.length > 0 && gradeResult[0].status === 0) {
+      throw new CustomError.BadRequest(
+        `Temporary grades have already been submitted.`
+      );
+    } else if (gradeResult.length > 0 && gradeResult[0].status === 1) {
+      throw new CustomError.BadRequest(
+        `Final grades have already been submitted. No further changes allowed.`
+      );
     }
-  } else if (status == "final") {
-    const [gradeResult] = await pool.query(
-      `SELECT id FROM grades WHERE class_id = ? AND class_institution_id = ? AND exam_period = ? AND status = true LIMIT 1;`,
-      [classID, institutionID, exam_period, status]
-    );
-    if (gradeResult.length > 0) {
-      fs.unlinkSync(xlsxFile.path);
-      throw new CustomError.BadRequest(`Grades already submitted.`);
+  } else if (status === "final") {
+    if (gradeResult.length > 0 && gradeResult[0].status === 1) {
+      throw new CustomError.BadRequest(
+        `Final grades have already been submitted.`
+      );
+    } else if (gradeResult.length === 0) {
+      throw new CustomError.BadRequest(
+        `You must upload temporary grades before submitting final grades.`
+      );
     }
   }
 
@@ -176,21 +183,25 @@ const checkExcel = asyncHandler(async (req, res) => {
     const fullName = grade["Ονοματεπώνυμο"];
 
     const classNameMatch = rawClass.match(/^(.*)\s\(\d+\)$/);
-    const className = classNameMatch
-      ? classNameMatch[1].trim().toLowerCase()
+    const originalClassName = classNameMatch ? classNameMatch[1].trim() : null;
+    const normalizedClassName = originalClassName
+      ? originalClassName.toLowerCase()
       : null;
 
-    if (!className || className !== normalizedExpectedCourseName) {
+    if (
+      !normalizedClassName ||
+      normalizedClassName !== normalizedExpectedCourseName
+    ) {
       fs.unlinkSync(xlsxFile.path);
       throw new CustomError.BadRequest(
-        `Inconsistent course name in row: expected "${courseName}", found "${rawClass}"`
+        `Inconsistent course name: expected "${courseName}", found "${originalClassName}"`
       );
     }
 
     if (period.trim().toLowerCase() !== normalizedExpectedExamPeriod) {
       fs.unlinkSync(xlsxFile.path);
       throw new CustomError.BadRequest(
-        `Inconsistent exam period in row: expected "${examPeriod}", found "${period}"`
+        `Inconsistent exam period: expected "${examPeriod}", found "${period}"`
       );
     }
 
