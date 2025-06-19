@@ -83,7 +83,7 @@ const UploadGradesForm = ({ institution_id }) => {
 
     const formData = new FormData();
     formData.append("xlsxFile", xlsxFile);
-    formData.append("institution_id", institutionId);
+    formData.append("institutionID", institutionId);
     formData.append("status", status);
 
     // console.log("File received:", xlsxFile);
