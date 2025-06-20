@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import config_frontend from "../config_frontend";
 import "./Register_Institution.css"; // optional CSS file for styling
 
-const Register_Institution = () => {
+const Register_Institution = ({ onInstitutionAdded }) => {
   const [formData, setFormData] = useState({
     name: "",
     street_address: "",
@@ -51,6 +51,8 @@ const Register_Institution = () => {
       setSuccess("Institution registered successfully!");
       setFormData({ name: "", street_address: "", city: "", zip_code: "" });
 
+      // Trigger refresh of institution list
+      if (onInstitutionAdded) onInstitutionAdded();
       // Optional: navigate back or clear form
       // navigate("/admin_homepage");
 

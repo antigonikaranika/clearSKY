@@ -28,7 +28,7 @@ import ManageReviews from './Manage_Reviews/Manage_Reviews';
 import ReplyToReview from './Reply_To_Review/Reply_To_Review';
 import ManageReviews_Button from './ManageReviews_Button/ManageReviews_Button';
 import AllCoursesButton from './All_Courses_Button/All_Courses_Button';
-
+import InstitutionPage from './Institution_Page/Institution_Page';
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userDetails, setUserDetails] = useState(null);
@@ -298,18 +298,17 @@ function App() {
           isAuthenticated && userDetails?.username === 'admin' ? (
             <>
               <div className="logout-container">
-              <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
+                <HomeButton isAuthenticated={isAuthenticated} userDetails={userDetails} />
               </div>
-              <div className="institution-page-container">
-                <List_Institutions />
-                <Register_Institution />
-              </div>
+              <InstitutionPage isAuthenticated={isAuthenticated} userDetails={userDetails} />
             </>
           ) : (
             <Navigate to="/" replace />
           )
         }
       />
+
+
       <Route
         path="/register_institution_admin"
         element={
