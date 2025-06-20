@@ -12,7 +12,7 @@ const errorHandler = require("./middlewares/errorHandler");
 
 var cors = require("cors");
 
-const allowedOrigin = "http://localhost:3000"; // frontend URL
+const allowedOrigin = `http://${process.env.ALLOWED_ORIGIN}:3000`; // frontend URL
 
 // Apply CORS
 app.use(

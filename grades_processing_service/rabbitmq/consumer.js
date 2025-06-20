@@ -1,7 +1,7 @@
 const amqp = require("amqplib");
 const pool = require("../db");
 const bcrypt = require("bcryptjs");
-require("dotenv").config();
+// require("dotenv").config();
 
 const consumeUserEvents = async () => {
   const connection = await amqp.connect(process.env.RABBITMQ_URL);
@@ -52,19 +52,16 @@ const consumeUserEvents = async () => {
         channel.ack(msg);
       } else if (content.event === "user_updated") {
         const { user } = content.payload;
-        
-        const {
-          id: id,
-          new_password,
-        } = user;
+
+        const { id: id, new_password } = user;
 
         const new_hashedPassword = await bcrypt.hash(new_password, 10);
         // UPDATE users table
 
-        await pool.query(
-          `UPDATE users SET password = ? WHERE id = ?`,
-          [new_hashedPassword, id]
-        );
+        await pool.query(`UPDATE users SET password = ? WHERE id = ?`, [
+          new_hashedPassword,
+          id,
+        ]);
 
         channel.ack(msg);
       } else {

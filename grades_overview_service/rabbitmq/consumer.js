@@ -1,6 +1,6 @@
 const amqp = require("amqplib");
 const pool = require("../db");
-require("dotenv").config();
+// require("dotenv").config();
 
 const consumeGradesEvents = async () => {
   const connection = await amqp.connect(process.env.RABBITMQ_URL);

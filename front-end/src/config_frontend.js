@@ -1,7 +1,5 @@
-// config_frontend.js
 const config_frontend = {
-    apiGatewayUrl: "http://localhost:4000", // Change this to production URL later
-  };
-  
+  apiGatewayUrl: `http://${process.env.REACT_APP_HOST}:4000`,
+};
+
 export default config_frontend;
-  

@@ -8,7 +8,7 @@ const consumeGradesEvents = require("./rabbitmq/consumer");
 const errorHandler = require("./middlewares/errorHandler");
 const checkOrigin = require("./middlewares/checkOrigin");
 
-const allowedOrigin = "http://localhost:4000"; // API Gateway URL
+const allowedOrigin = "http://api-gateway:4000"; // API Gateway URL
 
 // Apply CORS (for browser clients)
 app.use(

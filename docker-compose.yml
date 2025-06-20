@@ -4,9 +4,219 @@ services:
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
-    ports:
-      - "5672:5672"
-      - "15672:15672"
+    # ports:
+    #   - "5672:5672"
+    #   - "15672:15672"
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
+
+  # ---------- USER MANAGEMENT ----------
+
+  mysql-user-management:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: user_management_db
+    # ports:
+    #   - "3307:3306"
+    volumes:
+      - ./mysql-init-scripts/user-management-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  user-management-service:
+    build: ./user_management_service
+    # ports:
+    #   - "4001:4001"
+    depends_on:
+      - mysql-user-management
+    environment:
+      DB_HOST: mysql-user-management
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: user_management_db
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET}
+
+  # ---------- GRADES REVIEW ----------
+  mysql-grades-review:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grades_review_db
+    # ports:
+    #   - "3308:3306"
+    volumes:
+      - ./mysql-init-scripts/grades-review-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  grades-review-service:
+    build: ./grades_review_service
+    # ports:
+    #   - "4005:4005"
+    depends_on:
+      - mysql-grades-review
+    environment:
+      DB_HOST: mysql-grades-review
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: grades_review_db
+      JWT_SECRET: ${JWT_SECRET}
+
+  # # ---------- GRADES STATISTICS ----------
+  mysql-grades-statistics:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grades_statistics_db
+    # ports:
+    #   - "3309:3306"
+    volumes:
+      - ./mysql-init-scripts/grades-statistics-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  grades-statistics-service:
+    build: ./grades_statistics_service
+    # ports:
+    #   - "4006:4006"
+    depends_on:
+      - mysql-grades-statistics
+      - rabbitmq
+    environment:
+      DB_HOST: mysql-grades-statistics
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: grades_statistics_db
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET}
+
+  # ---------- GRADES OVERVIEW ----------
+  mysql-grades-overview:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grades_overview_db
+    # ports:
+    #   - "3310:3306"
+    volumes:
+      - ./mysql-init-scripts/grades-overview-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  grades-overview-service:
+    build: ./grades_overview_service
+    # ports:
+    #   - "4003:4003"
+    depends_on:
+      - mysql-grades-overview
+      - rabbitmq
+
+    environment:
+      DB_HOST: mysql-grades-overview
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: grades_overview_db
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET}
+
+  # ---------- INSTITUTION MANAGEMENT ----------
+  mysql-institution-management:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: institution_management_db
+    # ports:
+    #   - "3311:3306"
+    volumes:
+      - ./mysql-init-scripts/institution-management-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  institution-management-service:
+    build: ./institution_management_service
+    # ports:
+    #   - "4002:4002"
+    depends_on:
+      - mysql-institution-management
+    environment:
+      DB_HOST: mysql-institution-management
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: institution_management_db
+      JWT_SECRET: ${JWT_SECRET}
+
+  # ---------- GRADES PROCESSING ----------
+  mysql-grades-processing:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grades_processing_db
+    # ports:
+    #   - "3312:3306"
+    volumes:
+      - ./mysql-init-scripts/grades-processing-db-init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
+
+  grades-processing-service:
+    build: ./grades_processing_service
+    # ports:
+    #   - "4004:4004"
+    depends_on:
+      - mysql-grades-processing
+    environment:
+      DB_HOST: mysql-grades-processing
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: grades_processing_db
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET}
+
+  # ---------- API GATEWAY ----------
+  api-gateway:
+    build: ./api_gateway
+    ports:
+      - "4000:4000"
+    environment:
+      - ALLOWED_ORIGIN=${HOST}
+    depends_on:
+      - user-management-service
+      - grades-review-service
+      - grades-statistics-service
+      - grades-overview-service
+      - institution-management-service
+      - grades-processing-service
+
+  # ---------- FRONTEND ----------
+  front-end:
+    build: ./front-end
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_HOST=${HOST}
+    depends_on:
+      - api-gateway

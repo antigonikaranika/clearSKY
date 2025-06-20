@@ -2,7 +2,7 @@
 const mysql = require("mysql2/promise");
 
 // Load environment variables from .env file
-require("dotenv").config();
+// require("dotenv").config();
 
 // Create MySQL connection pool
 const pool = mysql.createPool({

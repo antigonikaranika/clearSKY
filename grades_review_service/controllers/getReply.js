@@ -16,7 +16,7 @@ const getReply = asyncHandler(async (req, res) => {
 
   if (rows.length === 0) {
     // No review found for this grade_id
-    throw new BadRequest("No active review found for the specified grade.");
+    throw new BadRequest("You have not submitted a review yet.");
   }
 
   if (rows[0].status == false) {

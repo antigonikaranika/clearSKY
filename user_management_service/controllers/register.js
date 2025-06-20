@@ -51,21 +51,20 @@ const registerUser = asyncHandler(async (req, res) => {
     );
 
     insertedId = result.insertId;
-
-  } catch (err)  {
-      if (err.code === "ER_DUP_ENTRY") {
-        if (err.message.includes("users.username")) {
-          throw new Conflict("Username already exists");
-        }
-        if (err.message.includes("users.unique_reg_id_per_institution")) {
-          throw new Conflict(
-            "A user with the same registration ID already exists in this institution"
-          );
-        }
+  } catch (err) {
+    if (err.code === "ER_DUP_ENTRY") {
+      if (err.message.includes("users.username")) {
+        throw new Conflict("Username already exists");
       }
-
-      throw new InternalError("Registration failed");
+      if (err.message.includes("users.unique_reg_id_per_institution")) {
+        throw new Conflict(
+          "A user with the same registration ID already exists in this institution"
+        );
+      }
     }
+
+    throw new InternalError("Registration failed");
+  }
   // Publish to RabbitMQ
   publishUserSyncMessage("user_inserted", {
     id: insertedId, // auto-generated ID
@@ -76,7 +75,7 @@ const registerUser = asyncHandler(async (req, res) => {
     reg_id,
     role_id,
     institution_id,
-  });  
+  });
 
   res.status(201).json({
     status: "success",
