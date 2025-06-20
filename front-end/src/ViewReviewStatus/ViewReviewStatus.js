@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./ViewReviewStatus.css"
-
+import config_frontend from "../config_frontend";
 const ViewReviewStatus = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ const ViewReviewStatus = () => {
     const fetchReply = async () => {
       try {
         const token = localStorage.getItem("authToken");
-        const response = await fetch(`http://localhost:4000/review/reply/${grade_id}`, {
+        const response = await fetch(`${config_frontend.apiGatewayUrl}/review/reply/${grade_id}`, {
           headers: {
             "X-OBSERVATORY-AUTH": token,
           },
