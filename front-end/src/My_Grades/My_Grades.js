@@ -86,43 +86,38 @@ const MyGrades = () => {
 
 return (
   <div className="student-homepage-container">
-        {/* <div className="top-bar-grades">
-            <div className="student-info">
-                <span className="student-name">{student?.full_name},</span>
-                <span className="student-email">{student?.email}</span>
-            </div>
-        </div> */}
+
 
         <div className="grades-details-container">
-  <h2 className="grades-title">Grade Breakdown:</h2>
+          <h2 className="grades-title">Grade Breakdown:</h2>
 
-  {gradesData ? (
-    <>
-      <div className="total-grade">Total Grade: {gradesData?.total_grade}</div>
+          {gradesData ? (
+            <>
+              <div className="total-grade">Total Grade: {gradesData?.total_grade}</div>
 
-      <table className="grades-table">
-        <thead>
-          <tr>
-            <th>Question ID</th>
-            <th>Grade</th>
-            <th>Weight</th>
-          </tr>
-        </thead>
-        <tbody>
-          {gradesData.questions.map((q) => (
-            <tr key={q.question_id}>
-              <td><strong>{q.question_id}</strong></td>
-              <td>{q.question_grade}</td>
-              <td>{q.question_weight}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  ) : (
-    <div>Loading grade details...</div>
-  )}
-</div>
+              <table className="grades-table">
+                <thead>
+                  <tr>
+                    <th>Question ID</th>
+                    <th>Grade</th>
+                    <th>Weight</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {gradesData.questions.map((q) => (
+                    <tr key={q.question_id}>
+                      <td><strong>{q.question_id}</strong></td>
+                      <td>{q.question_grade}</td>
+                      <td>{q.question_weight}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          ) : (
+            <div>Loading grade details...</div>
+          )}
+        </div>
 
   </div>
 );

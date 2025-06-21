@@ -14,7 +14,7 @@ const Register_Institution = ({ onInstitutionAdded }) => {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-//   const navigate = useNavigate();
+
 
   const handleChange = (e) => {
     setFormData({ 
@@ -53,8 +53,7 @@ const Register_Institution = ({ onInstitutionAdded }) => {
 
       // Trigger refresh of institution list
       if (onInstitutionAdded) onInstitutionAdded();
-      // Optional: navigate back or clear form
-      // navigate("/admin_homepage");
+
 
     } catch (err) {
       console.error("Error registering institution:", err);

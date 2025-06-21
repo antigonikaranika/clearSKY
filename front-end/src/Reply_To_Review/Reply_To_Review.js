@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import config_frontend from "../config_frontend";
-// import "./Ask_For_Review.css"; // reuse styles, or create a new CSS file
+
 
 const ReplyToReview = () => {
   const { gradeId } = useParams();

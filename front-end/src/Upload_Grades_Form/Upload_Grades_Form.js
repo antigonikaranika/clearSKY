@@ -112,10 +112,7 @@ const UploadGradesForm = ({ institution_id }) => {
         body: checkFormData,
       });
 
-      // if (checkRes.status !== 200) {
-      //   const errData = await checkRes.json();
-      //   throw new Error(errData.message || "File structure check failed.");
-      // }
+
       const checkData = await checkRes.json();
       if (checkRes.status!==200 || !checkRes.ok || checkData.status !== "success") {
         throw new Error(checkData.info || checkData.message || "Structure check failed.");
@@ -244,44 +241,3 @@ export default UploadGradesForm;
 
 
 
-
-  //   checkFormData.append("courseName", courseName);
-  //   checkFormData.append("examPeriod", examPeriod);
-  //   checkFormData.append("numOfGrades", numOfGrades);
-  //   checkFormData.append("status", status);
-
-  //   // console.log("File received:", xlsxFile);
-  //   // console.log("File mimetype:", xlsxFile.mimetype);
-  //   // console.log("Body:", req.body);
-
-  //   try {
-  //     const token = localStorage.getItem("authToken");
-
-  //     const res = await fetch(
-  //       `${config_frontend.apiGatewayUrl}/processing/upload`,
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           "X-OBSERVATORY-AUTH": token,
-  //         },
-  //         body: formData,
-  //       }
-  //     );
-
-  //     const data = await res.json();
-
-  //     console.log("Backend response:", data);
-
-  //     if (!res.ok || data.status !== "success") {
-  //       throw new Error(data.message || "Upload failed.");
-  //     }
-
-  //     setMessage(data.message);
-  //     setError("");
-  //     setXlsxFile(null);
-  //   } catch (err) {
-  //     console.error("Upload error:", err);
-  //     setError(err.message);
-  //     setMessage("");
-  //   }
-  // };
