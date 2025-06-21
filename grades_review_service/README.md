@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Grades Review Service is a microservice in the clearSky SaaS project responsible for handling student review requests and instructor replies related to finalized grades. It provides endpoints for submitting and retrieving reviews, managing instructor responses, and checking review statuses. The service ensures transparent communication between students and instructors in a post-grading phase.
+The Grades Review Service is a microservice in the clearSky SaaS project responsible for handling student review requests and instructor replies related to temporary grades. It provides endpoints for submitting and retrieving reviews, managing instructor responses, and checking review statuses. The service ensures transparent communication between students and instructors in a post-grading phase.
 
 ## Features
 
