@@ -15,11 +15,18 @@ const newReview = asyncHandler(async (req, res) => {
     );
   }
 
-  await pool.query(
-    `INSERT INTO reviews (grade_id, review_text)
-     VALUES (?, ?)`,
-    [grade_id, review_text]
-  );
+  try {
+    await pool.query(
+      `INSERT INTO reviews (grade_id, review_text)
+       VALUES (?, ?)`,
+      [grade_id, review_text]
+    );
+  } catch (error) {
+    if (error.code === "ER_DUP_ENTRY") {
+      throw new BadRequest("You have already submitted a review.");
+    }
+    throw error; // rethrow other errors
+  }
 
   res.status(201).json({
     status: "success",
