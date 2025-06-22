@@ -1,12 +1,7 @@
-version: '3.8'
-
 services:
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
-    # ports:
-    #   - "5672:5672"
-    #   - "15672:15672"
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
@@ -19,16 +14,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: user_management_db
-    # ports:
-    #   - "3307:3306"
     volumes:
       - ./mysql-init-scripts/user-management-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   user-management-service:
     build: ./user_management_service
-    # ports:
-    #   - "4001:4001"
     depends_on:
       - mysql-user-management
     environment:
@@ -50,16 +41,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: grades_review_db
-    # ports:
-    #   - "3308:3306"
     volumes:
       - ./mysql-init-scripts/grades-review-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   grades-review-service:
     build: ./grades_review_service
-    # ports:
-    #   - "4005:4005"
     depends_on:
       - mysql-grades-review
     environment:
@@ -77,16 +64,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: grades_statistics_db
-    # ports:
-    #   - "3309:3306"
     volumes:
       - ./mysql-init-scripts/grades-statistics-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   grades-statistics-service:
     build: ./grades_statistics_service
-    # ports:
-    #   - "4006:4006"
     depends_on:
       - mysql-grades-statistics
       - rabbitmq
@@ -110,16 +93,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: grades_overview_db
-    # ports:
-    #   - "3310:3306"
     volumes:
       - ./mysql-init-scripts/grades-overview-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   grades-overview-service:
     build: ./grades_overview_service
-    # ports:
-    #   - "4003:4003"
     depends_on:
       - mysql-grades-overview
       - rabbitmq
@@ -144,16 +123,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: institution_management_db
-    # ports:
-    #   - "3311:3306"
     volumes:
       - ./mysql-init-scripts/institution-management-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   institution-management-service:
     build: ./institution_management_service
-    # ports:
-    #   - "4002:4002"
     depends_on:
       - mysql-institution-management
     environment:
@@ -171,16 +146,12 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: grades_processing_db
-    # ports:
-    #   - "3312:3306"
     volumes:
       - ./mysql-init-scripts/grades-processing-db-init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./mysql-init-scripts/my.cnf:/etc/mysql/conf.d/my.cnf
 
   grades-processing-service:
     build: ./grades_processing_service
-    # ports:
-    #   - "4004:4004"
     depends_on:
       - mysql-grades-processing
     environment:
