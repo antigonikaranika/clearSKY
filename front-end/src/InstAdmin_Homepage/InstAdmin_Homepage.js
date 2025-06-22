@@ -20,9 +20,6 @@ const InstAdmin_Homepage = () => {
   };
 
   // // Function to handle the "Analytics" button click
-  // const handleViewStatisticsAdminClick = () => {
-  //   navigate('/inst_admin_all_courses');
-  // };
     const handleViewStatisticsAdminClick = () => {
     navigate('/institution_all_courses');
   };
