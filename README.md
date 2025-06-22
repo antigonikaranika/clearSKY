@@ -64,7 +64,7 @@ The clearSKY platform is composed of independent microservices, each responsible
 - [Front-end Service](front-end)  
   Provides the main user interface for students, instructors, and administrators. Communicates with backend microservices through the API Gateway.
 
-- [API Gateway](./api-gateway)  
+- [API Gateway](./api_gateway)  
   Serves as a single entry point to all backend services. Routes requests securely, manages authentication, and enforces rate limiting.
 
 ## Containerization
