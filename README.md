@@ -90,7 +90,7 @@ To deploy clearSKY locally or on a server using Docker Compose, follow these ste
    Run the following command in the root project directory to build all Docker images and start the containers:
 
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
 3. Once the containers are running, you can access the application at `http://<HOST>:3000`. Replace `<HOST>` with the value you set in your `.env` file (e.g., localhost or your server's IP).
