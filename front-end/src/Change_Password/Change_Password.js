@@ -2,12 +2,14 @@ import React, { useState, useEffect } from "react";
 import config_frontend from "../config_frontend";
 import { jwtDecode } from "jwt-decode";
 
+
 const Change_Password = () => {
   const [formData, setFormData] = useState({
     username: "",
     new_password: "",
     reg_id: "",
     institution_id: "",
+    type: "", // "student" or "instructor"
   });
 
   const [error, setError] = useState("");
@@ -31,20 +33,50 @@ const Change_Password = () => {
   }, []);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
+    const { name, value } = e.target;
+
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: value,
+      };
+
+      // Clear reg_id if switching to instructor
+      if (name === "type" && value === "instructor") {
+        updated.reg_id = "";
+      }
+
+      return updated;
     });
   };
 
+  const isInstructor = formData.type === "instructor";
+
   const isFormIncomplete = () => {
-    return !formData.username || !formData.new_password || !formData.reg_id;
+    const { username, new_password, reg_id, type } = formData;
+
+    if (!username || !new_password || !type) return true;
+
+    if (type === "student" && !reg_id) return true;
+
+    return false;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
+
+    // Prepare data to send
+    const payload = {
+      username: formData.username,
+      new_password: formData.new_password,
+      institution_id: formData.institution_id,
+    };
+
+    if (formData.type === "student") {
+      payload.reg_id = formData.reg_id;
+    }
 
     try {
       const response = await fetch(`${config_frontend.apiGatewayUrl}/users/change/password`, {
@@ -53,7 +85,7 @@ const Change_Password = () => {
           "Content-Type": "application/json",
           "X-OBSERVATORY-AUTH": localStorage.getItem("authToken"),
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
@@ -69,6 +101,7 @@ const Change_Password = () => {
         new_password: "",
         reg_id: "",
         institution_id: formData.institution_id,
+        type: "",
       });
     } catch (err) {
       console.error("Error changing password:", err);
@@ -100,14 +133,28 @@ const Change_Password = () => {
           className="form-input"
         />
 
+        <label className="form-label">User Type</label>
+        <select
+          name="type"
+          value={formData.type}
+          onChange={handleChange}
+          required
+          className="form-input"
+        >
+          <option value="">-- Select Type --</option>
+          <option value="student">Student</option>
+          <option value="instructor">Instructor</option>
+        </select>
+
         <label className="form-label">Registration ID</label>
         <input
           name="reg_id"
           type="text"
           value={formData.reg_id}
           onChange={handleChange}
-          required
-          className="form-input"
+          disabled={isInstructor}
+          required={formData.type === "student"}
+          className={`form-input ${isInstructor ? "bg-gray-300 text-gray-600 border-gray-400 cursor-not-allowed" : ""}`}
         />
 
         <button
